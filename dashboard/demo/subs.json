@@ -1,0 +1,1864 @@
+{
+ "subs": [
+  {
+   "id": 15,
+   "name": "Claude Max",
+   "amount": 100,
+   "currency": "USD",
+   "period": "month",
+   "category_id": "e:subscriptions",
+   "category": "Підписки",
+   "paid_by": "company",
+   "status": "active",
+   "started_on": "2026-08-17",
+   "cancelled_on": null,
+   "next_due": "2026-12-17",
+   "url": null,
+   "note": "Оплачує роботодавець",
+   "source": "auto",
+   "manual": [],
+   "charges": [
+    {
+     "d": "2026-11-17",
+     "a": 100,
+     "c": "USD",
+     "u": 4187.56,
+     "f": "work",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-10-17",
+     "a": 100,
+     "c": "USD",
+     "u": 4132.95,
+     "f": "work",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-09-17",
+     "a": 100,
+     "c": "USD",
+     "u": 4113.28,
+     "f": "work",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-08-17",
+     "a": 100,
+     "c": "USD",
+     "u": 4141.57,
+     "f": "work",
+     "acc": "Чорна картка"
+    }
+   ],
+   "monthly_uah": 4160.0,
+   "yearly_uah": 49920.0,
+   "last_charge_on": "2026-11-17",
+   "charged_after_cancel": null,
+   "days_overdue": null,
+   "updated_at": "2026-12-01T03:20:00+00:00"
+  },
+  {
+   "id": 5,
+   "name": "ChatGPT Plus",
+   "amount": 20,
+   "currency": "USD",
+   "period": "month",
+   "category_id": "e:subscriptions",
+   "category": "Підписки",
+   "paid_by": "me",
+   "status": "active",
+   "started_on": "2026-03-21",
+   "cancelled_on": null,
+   "next_due": "2026-12-21",
+   "url": null,
+   "note": null,
+   "source": "auto",
+   "manual": [],
+   "charges": [
+    {
+     "d": "2026-11-21",
+     "a": 20,
+     "c": "USD",
+     "u": 834.99,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-10-21",
+     "a": 20,
+     "c": "USD",
+     "u": 832.9,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-09-21",
+     "a": 20,
+     "c": "USD",
+     "u": 826.42,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-08-21",
+     "a": 20,
+     "c": "USD",
+     "u": 833.78,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-07-21",
+     "a": 20,
+     "c": "USD",
+     "u": 838.18,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-06-21",
+     "a": 20,
+     "c": "USD",
+     "u": 822.15,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-05-21",
+     "a": 20,
+     "c": "USD",
+     "u": 838.11,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-04-21",
+     "a": 20,
+     "c": "USD",
+     "u": 835.96,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-03-21",
+     "a": 20,
+     "c": "USD",
+     "u": 828.81,
+     "f": "spend",
+     "acc": "Чорна картка"
+    }
+   ],
+   "monthly_uah": 832.0,
+   "yearly_uah": 9984.0,
+   "last_charge_on": "2026-11-21",
+   "charged_after_cancel": null,
+   "days_overdue": null,
+   "updated_at": "2026-12-01T03:20:00+00:00"
+  },
+  {
+   "id": 14,
+   "name": "Webflow",
+   "amount": 18,
+   "currency": "USD",
+   "period": "month",
+   "category_id": "e:subscriptions",
+   "category": "Підписки",
+   "paid_by": "business",
+   "status": "active",
+   "started_on": "2026-04-24",
+   "cancelled_on": null,
+   "next_due": "2026-12-24",
+   "url": null,
+   "note": null,
+   "source": "auto",
+   "manual": [],
+   "charges": [
+    {
+     "d": "2026-11-24",
+     "a": 18,
+     "c": "USD",
+     "u": 752.92,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-10-24",
+     "a": 18,
+     "c": "USD",
+     "u": 742.75,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-09-24",
+     "a": 18,
+     "c": "USD",
+     "u": 746.63,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-08-24",
+     "a": 18,
+     "c": "USD",
+     "u": 757.6,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-07-24",
+     "a": 18,
+     "c": "USD",
+     "u": 751.32,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-06-24",
+     "a": 18,
+     "c": "USD",
+     "u": 749.82,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-05-24",
+     "a": 18,
+     "c": "USD",
+     "u": 752.12,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-04-24",
+     "a": 18,
+     "c": "USD",
+     "u": 754.96,
+     "f": "business",
+     "acc": "Картка ФОП"
+    }
+   ],
+   "monthly_uah": 748.8,
+   "yearly_uah": 8985.6,
+   "last_charge_on": "2026-11-24",
+   "charged_after_cancel": null,
+   "days_overdue": null,
+   "updated_at": "2026-12-01T03:20:00+00:00"
+  },
+  {
+   "id": 13,
+   "name": "Figma Professional",
+   "amount": 15,
+   "currency": "USD",
+   "period": "month",
+   "category_id": "e:subscriptions",
+   "category": "Підписки",
+   "paid_by": "business",
+   "status": "active",
+   "started_on": "2025-10-06",
+   "cancelled_on": null,
+   "next_due": "2026-12-06",
+   "url": null,
+   "note": null,
+   "source": "auto",
+   "manual": [],
+   "charges": [
+    {
+     "d": "2026-11-06",
+     "a": 15,
+     "c": "USD",
+     "u": 620.85,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-10-06",
+     "a": 15,
+     "c": "USD",
+     "u": 617.71,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-09-06",
+     "a": 15,
+     "c": "USD",
+     "u": 620.0,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-08-06",
+     "a": 15,
+     "c": "USD",
+     "u": 618.02,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-07-06",
+     "a": 12,
+     "c": "USD",
+     "u": 496.54,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-06-06",
+     "a": 12,
+     "c": "USD",
+     "u": 500.83,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-05-06",
+     "a": 12,
+     "c": "USD",
+     "u": 497.58,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-04-06",
+     "a": 12,
+     "c": "USD",
+     "u": 497.64,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-03-06",
+     "a": 12,
+     "c": "USD",
+     "u": 495.72,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-02-06",
+     "a": 12,
+     "c": "USD",
+     "u": 496.41,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-01-06",
+     "a": 12,
+     "c": "USD",
+     "u": 504.43,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2025-12-06",
+     "a": 12,
+     "c": "USD",
+     "u": 500.97,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2025-11-06",
+     "a": 12,
+     "c": "USD",
+     "u": 500.51,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2025-10-06",
+     "a": 12,
+     "c": "USD",
+     "u": 495.26,
+     "f": "business",
+     "acc": "Картка ФОП"
+    }
+   ],
+   "monthly_uah": 624.0,
+   "yearly_uah": 7488.0,
+   "last_charge_on": "2026-11-06",
+   "charged_after_cancel": null,
+   "days_overdue": null,
+   "updated_at": "2026-12-01T03:20:00+00:00"
+  },
+  {
+   "id": 7,
+   "name": "Headspace",
+   "amount": 12.99,
+   "currency": "USD",
+   "period": "month",
+   "category_id": "e:subscriptions",
+   "category": "Підписки",
+   "paid_by": "me",
+   "status": "active",
+   "started_on": "2026-05-10",
+   "cancelled_on": null,
+   "next_due": "2026-11-10",
+   "url": null,
+   "note": null,
+   "source": "auto",
+   "manual": [],
+   "charges": [
+    {
+     "d": "2026-10-10",
+     "a": 12.99,
+     "c": "USD",
+     "u": 535.92,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-09-10",
+     "a": 12.99,
+     "c": "USD",
+     "u": 546.31,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-08-10",
+     "a": 12.99,
+     "c": "USD",
+     "u": 538.26,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-07-10",
+     "a": 12.99,
+     "c": "USD",
+     "u": 535.1,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-06-10",
+     "a": 12.99,
+     "c": "USD",
+     "u": 535.15,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-05-10",
+     "a": 12.99,
+     "c": "USD",
+     "u": 544.89,
+     "f": "spend",
+     "acc": "Чорна картка"
+    }
+   ],
+   "monthly_uah": 540.38,
+   "yearly_uah": 6484.61,
+   "last_charge_on": "2026-10-10",
+   "charged_after_cancel": null,
+   "days_overdue": 21,
+   "updated_at": "2026-12-01T03:20:00+00:00"
+  },
+  {
+   "id": 12,
+   "name": "Notion Plus",
+   "amount": 10,
+   "currency": "USD",
+   "period": "month",
+   "category_id": "e:subscriptions",
+   "category": "Підписки",
+   "paid_by": "business",
+   "status": "active",
+   "started_on": "2025-12-11",
+   "cancelled_on": null,
+   "next_due": "2026-12-11",
+   "url": null,
+   "note": null,
+   "source": "auto",
+   "manual": [],
+   "charges": [
+    {
+     "d": "2026-11-11",
+     "a": 10,
+     "c": "USD",
+     "u": 418.29,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-10-11",
+     "a": 10,
+     "c": "USD",
+     "u": 416.36,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-09-11",
+     "a": 10,
+     "c": "USD",
+     "u": 420.72,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-08-11",
+     "a": 10,
+     "c": "USD",
+     "u": 414.79,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-07-11",
+     "a": 10,
+     "c": "USD",
+     "u": 416.52,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-06-11",
+     "a": 10,
+     "c": "USD",
+     "u": 419.29,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-05-11",
+     "a": 10,
+     "c": "USD",
+     "u": 417.18,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-04-11",
+     "a": 10,
+     "c": "USD",
+     "u": 419.61,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-03-11",
+     "a": 10,
+     "c": "USD",
+     "u": 416.77,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-02-11",
+     "a": 10,
+     "c": "USD",
+     "u": 418.04,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-01-11",
+     "a": 10,
+     "c": "USD",
+     "u": 411.47,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2025-12-11",
+     "a": 10,
+     "c": "USD",
+     "u": 413.28,
+     "f": "business",
+     "acc": "Картка ФОП"
+    }
+   ],
+   "monthly_uah": 416.0,
+   "yearly_uah": 4992.0,
+   "last_charge_on": "2026-11-11",
+   "charged_after_cancel": null,
+   "days_overdue": null,
+   "updated_at": "2026-12-01T03:20:00+00:00"
+  },
+  {
+   "id": 16,
+   "name": "Jira",
+   "amount": 8.6,
+   "currency": "USD",
+   "period": "month",
+   "category_id": "e:subscriptions",
+   "category": "Підписки",
+   "paid_by": "company",
+   "status": "active",
+   "started_on": "2026-05-27",
+   "cancelled_on": null,
+   "next_due": "2026-12-27",
+   "url": null,
+   "note": "Компенсує компанія",
+   "source": "auto",
+   "manual": [],
+   "charges": [
+    {
+     "d": "2026-11-27",
+     "a": 8.6,
+     "c": "USD",
+     "u": 355.77,
+     "f": "work",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-10-27",
+     "a": 8.6,
+     "c": "USD",
+     "u": 355.28,
+     "f": "work",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-09-27",
+     "a": 8.6,
+     "c": "USD",
+     "u": 361.56,
+     "f": "work",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-08-27",
+     "a": 8.6,
+     "c": "USD",
+     "u": 360.99,
+     "f": "work",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-07-27",
+     "a": 8.6,
+     "c": "USD",
+     "u": 356.17,
+     "f": "work",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-06-27",
+     "a": 8.6,
+     "c": "USD",
+     "u": 359.09,
+     "f": "work",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-05-27",
+     "a": 8.6,
+     "c": "USD",
+     "u": 356.86,
+     "f": "work",
+     "acc": "Чорна картка"
+    }
+   ],
+   "monthly_uah": 357.76,
+   "yearly_uah": 4293.12,
+   "last_charge_on": "2026-11-27",
+   "charged_after_cancel": null,
+   "days_overdue": null,
+   "updated_at": "2026-12-01T03:20:00+00:00"
+  },
+  {
+   "id": 11,
+   "name": "Duolingo",
+   "amount": 349,
+   "currency": "UAH",
+   "period": "month",
+   "category_id": "e:subscriptions",
+   "category": "Підписки",
+   "paid_by": "me",
+   "status": "trial",
+   "started_on": "2026-12-01",
+   "cancelled_on": null,
+   "next_due": "2026-12-05",
+   "url": null,
+   "note": "Пробний тиждень, далі 349 ₴ на місяць",
+   "source": "manual",
+   "manual": [],
+   "charges": [],
+   "monthly_uah": 349.0,
+   "yearly_uah": 4188.0,
+   "last_charge_on": null,
+   "charged_after_cancel": null,
+   "days_overdue": null,
+   "updated_at": "2026-12-01T03:20:00+00:00"
+  },
+  {
+   "id": 9,
+   "name": "Домашній інтернет",
+   "amount": 300,
+   "currency": "UAH",
+   "period": "month",
+   "category_id": "e:subscriptions",
+   "category": "Інтернет",
+   "paid_by": "me",
+   "status": "active",
+   "started_on": "2025-10-15",
+   "cancelled_on": null,
+   "next_due": "2026-12-15",
+   "url": null,
+   "note": null,
+   "source": "auto",
+   "manual": [],
+   "charges": [
+    {
+     "d": "2026-11-15",
+     "a": 300,
+     "c": "UAH",
+     "u": 300.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-10-15",
+     "a": 300,
+     "c": "UAH",
+     "u": 300.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-09-15",
+     "a": 300,
+     "c": "UAH",
+     "u": 300.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-08-15",
+     "a": 300,
+     "c": "UAH",
+     "u": 300.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-07-15",
+     "a": 300,
+     "c": "UAH",
+     "u": 300.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-06-15",
+     "a": 300,
+     "c": "UAH",
+     "u": 300.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-05-15",
+     "a": 300,
+     "c": "UAH",
+     "u": 300.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-04-15",
+     "a": 300,
+     "c": "UAH",
+     "u": 300.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-03-15",
+     "a": 300,
+     "c": "UAH",
+     "u": 300.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-02-15",
+     "a": 300,
+     "c": "UAH",
+     "u": 300.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-01-15",
+     "a": 300,
+     "c": "UAH",
+     "u": 300.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2025-12-15",
+     "a": 300,
+     "c": "UAH",
+     "u": 300.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2025-11-15",
+     "a": 300,
+     "c": "UAH",
+     "u": 300.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2025-10-15",
+     "a": 300,
+     "c": "UAH",
+     "u": 300.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    }
+   ],
+   "monthly_uah": 300.0,
+   "yearly_uah": 3600.0,
+   "last_charge_on": "2026-11-15",
+   "charged_after_cancel": null,
+   "days_overdue": null,
+   "updated_at": "2026-12-01T03:20:00+00:00"
+  },
+  {
+   "id": 6,
+   "name": "Netflix",
+   "amount": 279,
+   "currency": "UAH",
+   "period": "month",
+   "category_id": "e:subscriptions",
+   "category": "Підписки",
+   "paid_by": "me",
+   "status": "active",
+   "started_on": "2025-11-28",
+   "cancelled_on": null,
+   "next_due": "2026-12-28",
+   "url": null,
+   "note": null,
+   "source": "auto",
+   "manual": [],
+   "charges": [
+    {
+     "d": "2026-11-28",
+     "a": 279,
+     "c": "UAH",
+     "u": 279.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-10-28",
+     "a": 249,
+     "c": "UAH",
+     "u": 249.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-09-28",
+     "a": 249,
+     "c": "UAH",
+     "u": 249.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-08-28",
+     "a": 249,
+     "c": "UAH",
+     "u": 249.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-07-28",
+     "a": 249,
+     "c": "UAH",
+     "u": 249.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-06-28",
+     "a": 249,
+     "c": "UAH",
+     "u": 249.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-05-28",
+     "a": 249,
+     "c": "UAH",
+     "u": 249.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-04-28",
+     "a": 249,
+     "c": "UAH",
+     "u": 249.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-03-28",
+     "a": 249,
+     "c": "UAH",
+     "u": 249.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-02-28",
+     "a": 249,
+     "c": "UAH",
+     "u": 249.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-01-28",
+     "a": 249,
+     "c": "UAH",
+     "u": 249.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2025-12-28",
+     "a": 249,
+     "c": "UAH",
+     "u": 249.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2025-11-28",
+     "a": 249,
+     "c": "UAH",
+     "u": 249.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    }
+   ],
+   "monthly_uah": 279.0,
+   "yearly_uah": 3348.0,
+   "last_charge_on": "2026-11-28",
+   "charged_after_cancel": null,
+   "days_overdue": null,
+   "updated_at": "2026-12-01T03:20:00+00:00"
+  },
+  {
+   "id": 8,
+   "name": "Мобільний зв'язок",
+   "amount": 250,
+   "currency": "UAH",
+   "period": "month",
+   "category_id": "e:subscriptions",
+   "category": "Мобільний зв'язок",
+   "paid_by": "me",
+   "status": "active",
+   "started_on": "2025-11-01",
+   "cancelled_on": null,
+   "next_due": "2027-01-01",
+   "url": null,
+   "note": null,
+   "source": "auto",
+   "manual": [],
+   "charges": [
+    {
+     "d": "2026-12-01",
+     "a": 250,
+     "c": "UAH",
+     "u": 250.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-11-01",
+     "a": 250,
+     "c": "UAH",
+     "u": 250.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-10-01",
+     "a": 250,
+     "c": "UAH",
+     "u": 250.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-09-01",
+     "a": 250,
+     "c": "UAH",
+     "u": 250.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-08-01",
+     "a": 250,
+     "c": "UAH",
+     "u": 250.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-07-01",
+     "a": 250,
+     "c": "UAH",
+     "u": 250.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-06-01",
+     "a": 250,
+     "c": "UAH",
+     "u": 250.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-05-01",
+     "a": 250,
+     "c": "UAH",
+     "u": 250.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-04-01",
+     "a": 250,
+     "c": "UAH",
+     "u": 250.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-03-01",
+     "a": 250,
+     "c": "UAH",
+     "u": 250.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-02-01",
+     "a": 250,
+     "c": "UAH",
+     "u": 250.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-01-01",
+     "a": 250,
+     "c": "UAH",
+     "u": 250.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2025-12-01",
+     "a": 250,
+     "c": "UAH",
+     "u": 250.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2025-11-01",
+     "a": 250,
+     "c": "UAH",
+     "u": 250.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    }
+   ],
+   "monthly_uah": 250.0,
+   "yearly_uah": 3000.0,
+   "last_charge_on": "2026-12-01",
+   "charged_after_cancel": null,
+   "days_overdue": null,
+   "updated_at": "2026-12-01T03:20:00+00:00"
+  },
+  {
+   "id": 3,
+   "name": "Apple Music",
+   "amount": 169,
+   "currency": "UAH",
+   "period": "month",
+   "category_id": "e:subscriptions",
+   "category": "Підписки",
+   "paid_by": "me",
+   "status": "active",
+   "started_on": "2026-07-19",
+   "cancelled_on": null,
+   "next_due": "2026-12-19",
+   "url": null,
+   "note": null,
+   "source": "auto",
+   "manual": [],
+   "charges": [
+    {
+     "d": "2026-11-19",
+     "a": 169,
+     "c": "UAH",
+     "u": 169.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-10-19",
+     "a": 169,
+     "c": "UAH",
+     "u": 169.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-09-19",
+     "a": 169,
+     "c": "UAH",
+     "u": 169.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-08-19",
+     "a": 169,
+     "c": "UAH",
+     "u": 169.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-07-19",
+     "a": 169,
+     "c": "UAH",
+     "u": 169.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    }
+   ],
+   "monthly_uah": 169.0,
+   "yearly_uah": 2028.0,
+   "last_charge_on": "2026-11-19",
+   "charged_after_cancel": null,
+   "days_overdue": null,
+   "updated_at": "2026-12-01T03:20:00+00:00"
+  },
+  {
+   "id": 2,
+   "name": "YouTube Premium",
+   "amount": 149,
+   "currency": "UAH",
+   "period": "month",
+   "category_id": "e:subscriptions",
+   "category": "Підписки",
+   "paid_by": "me",
+   "status": "active",
+   "started_on": "2025-10-12",
+   "cancelled_on": null,
+   "next_due": "2026-12-12",
+   "url": null,
+   "note": null,
+   "source": "auto",
+   "manual": [],
+   "charges": [
+    {
+     "d": "2026-11-12",
+     "a": 149,
+     "c": "UAH",
+     "u": 149.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-10-12",
+     "a": 149,
+     "c": "UAH",
+     "u": 149.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-09-12",
+     "a": 149,
+     "c": "UAH",
+     "u": 149.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-08-12",
+     "a": 149,
+     "c": "UAH",
+     "u": 149.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-07-12",
+     "a": 149,
+     "c": "UAH",
+     "u": 149.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-06-12",
+     "a": 149,
+     "c": "UAH",
+     "u": 149.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-05-12",
+     "a": 149,
+     "c": "UAH",
+     "u": 149.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-04-12",
+     "a": 149,
+     "c": "UAH",
+     "u": 149.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-03-12",
+     "a": 149,
+     "c": "UAH",
+     "u": 149.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-02-12",
+     "a": 149,
+     "c": "UAH",
+     "u": 149.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-01-12",
+     "a": 149,
+     "c": "UAH",
+     "u": 149.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2025-12-12",
+     "a": 149,
+     "c": "UAH",
+     "u": 149.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2025-11-12",
+     "a": 149,
+     "c": "UAH",
+     "u": 149.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2025-10-12",
+     "a": 149,
+     "c": "UAH",
+     "u": 149.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    }
+   ],
+   "monthly_uah": 149.0,
+   "yearly_uah": 1788.0,
+   "last_charge_on": "2026-11-12",
+   "charged_after_cancel": null,
+   "days_overdue": null,
+   "updated_at": "2026-12-01T03:20:00+00:00"
+  },
+  {
+   "id": 4,
+   "name": "iCloud+ 200 ГБ",
+   "amount": 2.99,
+   "currency": "USD",
+   "period": "month",
+   "category_id": "e:subscriptions",
+   "category": "Підписки",
+   "paid_by": "me",
+   "status": "active",
+   "started_on": "2025-10-08",
+   "cancelled_on": null,
+   "next_due": "2026-12-08",
+   "url": null,
+   "note": null,
+   "source": "auto",
+   "manual": [],
+   "charges": [
+    {
+     "d": "2026-11-08",
+     "a": 2.99,
+     "c": "USD",
+     "u": 124.8,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-10-08",
+     "a": 2.99,
+     "c": "USD",
+     "u": 122.97,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-09-08",
+     "a": 2.99,
+     "c": "USD",
+     "u": 123.71,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-08-08",
+     "a": 2.99,
+     "c": "USD",
+     "u": 123.56,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-07-08",
+     "a": 2.99,
+     "c": "USD",
+     "u": 125.09,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-06-08",
+     "a": 2.99,
+     "c": "USD",
+     "u": 124.91,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-05-08",
+     "a": 2.99,
+     "c": "USD",
+     "u": 125.55,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-04-08",
+     "a": 2.99,
+     "c": "USD",
+     "u": 123.15,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-03-08",
+     "a": 2.99,
+     "c": "USD",
+     "u": 124.15,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-02-08",
+     "a": 2.99,
+     "c": "USD",
+     "u": 122.98,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-01-08",
+     "a": 2.99,
+     "c": "USD",
+     "u": 123.54,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2025-12-08",
+     "a": 2.99,
+     "c": "USD",
+     "u": 124.4,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2025-11-08",
+     "a": 2.99,
+     "c": "USD",
+     "u": 122.97,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2025-10-08",
+     "a": 2.99,
+     "c": "USD",
+     "u": 123.48,
+     "f": "spend",
+     "acc": "Чорна картка"
+    }
+   ],
+   "monthly_uah": 124.38,
+   "yearly_uah": 1492.61,
+   "last_charge_on": "2026-11-08",
+   "charged_after_cancel": null,
+   "days_overdue": null,
+   "updated_at": "2026-12-01T03:20:00+00:00"
+  },
+  {
+   "id": 1,
+   "name": "Spotify Premium",
+   "amount": 99,
+   "currency": "UAH",
+   "period": "month",
+   "category_id": "e:subscriptions",
+   "category": "Підписки",
+   "paid_by": "me",
+   "status": "active",
+   "started_on": "2025-10-03",
+   "cancelled_on": null,
+   "next_due": "2026-12-03",
+   "url": null,
+   "note": null,
+   "source": "auto",
+   "manual": [],
+   "charges": [
+    {
+     "d": "2026-11-03",
+     "a": 99,
+     "c": "UAH",
+     "u": 99.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-10-03",
+     "a": 99,
+     "c": "UAH",
+     "u": 99.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-09-03",
+     "a": 99,
+     "c": "UAH",
+     "u": 99.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-08-03",
+     "a": 99,
+     "c": "UAH",
+     "u": 99.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-07-03",
+     "a": 99,
+     "c": "UAH",
+     "u": 99.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-06-03",
+     "a": 99,
+     "c": "UAH",
+     "u": 99.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-05-03",
+     "a": 99,
+     "c": "UAH",
+     "u": 99.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-04-03",
+     "a": 99,
+     "c": "UAH",
+     "u": 99.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-03-03",
+     "a": 99,
+     "c": "UAH",
+     "u": 99.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-02-03",
+     "a": 99,
+     "c": "UAH",
+     "u": 99.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-01-03",
+     "a": 99,
+     "c": "UAH",
+     "u": 99.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2025-12-03",
+     "a": 99,
+     "c": "UAH",
+     "u": 99.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2025-11-03",
+     "a": 99,
+     "c": "UAH",
+     "u": 99.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2025-10-03",
+     "a": 99,
+     "c": "UAH",
+     "u": 99.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    }
+   ],
+   "monthly_uah": 99.0,
+   "yearly_uah": 1188.0,
+   "last_charge_on": "2026-11-03",
+   "charged_after_cancel": null,
+   "days_overdue": null,
+   "updated_at": "2026-12-01T03:20:00+00:00"
+  },
+  {
+   "id": 10,
+   "name": "Домен сайту",
+   "amount": 14,
+   "currency": "USD",
+   "period": "year",
+   "category_id": "e:subscriptions",
+   "category": "Підписки",
+   "paid_by": "me",
+   "status": "active",
+   "started_on": "2024-12-18",
+   "cancelled_on": null,
+   "next_due": "2026-12-18",
+   "url": null,
+   "note": "Продовжується раз на рік",
+   "source": "auto",
+   "manual": [],
+   "charges": [
+    {
+     "d": "2025-12-18",
+     "a": 14,
+     "c": "USD",
+     "u": 583.85,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2024-12-18",
+     "a": 14,
+     "c": "USD",
+     "u": 586.69,
+     "f": "spend",
+     "acc": "Чорна картка"
+    }
+   ],
+   "monthly_uah": 48.53,
+   "yearly_uah": 582.4,
+   "last_charge_on": "2025-12-18",
+   "charged_after_cancel": null,
+   "days_overdue": null,
+   "updated_at": "2026-12-01T03:20:00+00:00"
+  },
+  {
+   "id": 18,
+   "name": "Adobe Creative Cloud",
+   "amount": 22.99,
+   "currency": "USD",
+   "period": "month",
+   "category_id": "e:subscriptions",
+   "category": "Підписки",
+   "paid_by": "business",
+   "status": "cancelled",
+   "started_on": "2026-01-17",
+   "cancelled_on": "2026-10-07",
+   "next_due": "2026-11-14",
+   "url": null,
+   "note": null,
+   "source": "auto",
+   "manual": [],
+   "charges": [
+    {
+     "d": "2026-10-17",
+     "a": 22.99,
+     "c": "USD",
+     "u": 956.38,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-09-17",
+     "a": 22.99,
+     "c": "USD",
+     "u": 965.9,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-08-17",
+     "a": 22.99,
+     "c": "USD",
+     "u": 955.44,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-07-17",
+     "a": 22.99,
+     "c": "USD",
+     "u": 950.99,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-06-17",
+     "a": 22.99,
+     "c": "USD",
+     "u": 950.57,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-05-17",
+     "a": 22.99,
+     "c": "USD",
+     "u": 957.79,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-04-17",
+     "a": 22.99,
+     "c": "USD",
+     "u": 950.94,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-03-17",
+     "a": 22.99,
+     "c": "USD",
+     "u": 958.33,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-02-17",
+     "a": 22.99,
+     "c": "USD",
+     "u": 965.52,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-01-17",
+     "a": 22.99,
+     "c": "USD",
+     "u": 954.07,
+     "f": "business",
+     "acc": "Картка ФОП"
+    }
+   ],
+   "monthly_uah": 956.38,
+   "yearly_uah": 11476.61,
+   "last_charge_on": "2026-10-17",
+   "charged_after_cancel": "2026-10-17",
+   "days_overdue": null,
+   "updated_at": "2026-12-01T03:20:00+00:00"
+  },
+  {
+   "id": 19,
+   "name": "Канва Pro",
+   "amount": 6.5,
+   "currency": "USD",
+   "period": "month",
+   "category_id": "e:subscriptions",
+   "category": "Підписки",
+   "paid_by": "business",
+   "status": "cancelled",
+   "started_on": "2026-02-05",
+   "cancelled_on": "2026-05-25",
+   "next_due": "2026-06-22",
+   "url": null,
+   "note": null,
+   "source": "auto",
+   "manual": [],
+   "charges": [
+    {
+     "d": "2026-05-05",
+     "a": 6.5,
+     "c": "USD",
+     "u": 268.58,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-04-05",
+     "a": 6.5,
+     "c": "USD",
+     "u": 273.63,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-03-05",
+     "a": 6.5,
+     "c": "USD",
+     "u": 270.46,
+     "f": "business",
+     "acc": "Картка ФОП"
+    },
+    {
+     "d": "2026-02-05",
+     "a": 6.5,
+     "c": "USD",
+     "u": 267.75,
+     "f": "business",
+     "acc": "Картка ФОП"
+    }
+   ],
+   "monthly_uah": 270.4,
+   "yearly_uah": 3244.8,
+   "last_charge_on": "2026-05-05",
+   "charged_after_cancel": null,
+   "days_overdue": null,
+   "updated_at": "2026-12-01T03:20:00+00:00"
+  },
+  {
+   "id": 17,
+   "name": "MEGOGO",
+   "amount": 199,
+   "currency": "UAH",
+   "period": "month",
+   "category_id": "e:subscriptions",
+   "category": "Підписки",
+   "paid_by": "me",
+   "status": "cancelled",
+   "started_on": "2026-02-14",
+   "cancelled_on": "2026-08-03",
+   "next_due": "2026-08-10",
+   "url": null,
+   "note": null,
+   "source": "auto",
+   "manual": [],
+   "charges": [
+    {
+     "d": "2026-07-14",
+     "a": 199,
+     "c": "UAH",
+     "u": 199.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-06-14",
+     "a": 199,
+     "c": "UAH",
+     "u": 199.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-05-14",
+     "a": 199,
+     "c": "UAH",
+     "u": 199.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-04-14",
+     "a": 199,
+     "c": "UAH",
+     "u": 199.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-03-14",
+     "a": 199,
+     "c": "UAH",
+     "u": 199.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    },
+    {
+     "d": "2026-02-14",
+     "a": 199,
+     "c": "UAH",
+     "u": 199.0,
+     "f": "spend",
+     "acc": "Чорна картка"
+    }
+   ],
+   "monthly_uah": 199.0,
+   "yearly_uah": 2388.0,
+   "last_charge_on": "2026-07-14",
+   "charged_after_cancel": null,
+   "days_overdue": null,
+   "updated_at": "2026-12-01T03:20:00+00:00"
+  }
+ ],
+ "fx": {
+  "USD": 41.6,
+  "EUR": 48.3
+ },
+ "today": "2026-12-01",
+ "generated_at": "2026-12-01T09:00:00+00:00",
+ "demo": true
+}

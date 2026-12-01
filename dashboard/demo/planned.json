@@ -1,0 +1,133 @@
+{
+ "today": "2026-12-01",
+ "cushion": {
+  "usd": 6420,
+  "usd_rate": 41.6,
+  "eur_rate": 48.2,
+  "parts": [
+   {
+    "t": "Готівка $",
+    "g": "cash",
+    "amt": 6000,
+    "ccy": "USD",
+    "uah": 249600,
+    "as_of": "2026-11-15"
+   },
+   {
+    "t": "Подушка",
+    "g": "jars",
+    "amt": 17500,
+    "ccy": "UAH",
+    "uah": 17500,
+    "as_of": null
+   }
+  ]
+ },
+ "loan": {
+  "title": "Позика на машину",
+  "by": "2027-03-31",
+  "repay_until": "2027-09-27"
+ },
+ "items": [
+  {
+   "id": 1,
+   "title": "Поїздка в гори",
+   "amount": 1200,
+   "currency": "USD",
+   "kind": "out",
+   "due_month": "2027-01-01",
+   "approx": true,
+   "pool": "cushion",
+   "status": "planned",
+   "category_id": "e:travel",
+   "note": "Житло й підйомники на чотирьох. Квитки окремо.",
+   "candidates": []
+  },
+  {
+   "id": 2,
+   "title": "Операція коту",
+   "amount": 28000,
+   "currency": "UAH",
+   "kind": "out",
+   "due_month": "2027-01-01",
+   "approx": true,
+   "pool": "cushion",
+   "status": "planned",
+   "category_id": "e:pets/veterinary",
+   "note": "Після контрольного огляду.",
+   "candidates": []
+  },
+  {
+   "id": 3,
+   "title": "Повернення боргу від друга",
+   "amount": 200,
+   "currency": "USD",
+   "kind": "in",
+   "due_month": "2026-12-01",
+   "approx": true,
+   "pool": "cushion",
+   "status": "planned",
+   "category_id": null,
+   "note": "Обіцяв готівкою.",
+   "candidates": []
+  },
+  {
+   "id": 4,
+   "title": "Комісії за зняття й обмін",
+   "amount": 15,
+   "currency": "USD",
+   "kind": "fee",
+   "due_month": "2027-01-01",
+   "approx": true,
+   "pool": "cushion",
+   "status": "planned",
+   "category_id": null,
+   "note": "Зняття 1% і курс обмінника.",
+   "candidates": []
+  },
+  {
+   "id": 5,
+   "title": "Нова гума",
+   "amount": 14000,
+   "currency": "UAH",
+   "kind": "out",
+   "due_month": "2026-12-01",
+   "approx": false,
+   "pool": "month",
+   "status": "planned",
+   "category_id": "e:transport",
+   "note": "Комплект з монтажем.",
+   "candidates": []
+  },
+  {
+   "id": 6,
+   "title": "Страховка машини",
+   "amount": 9500,
+   "currency": "UAH",
+   "kind": "out",
+   "due_month": "2027-03-01",
+   "approx": false,
+   "pool": "undecided",
+   "status": "planned",
+   "category_id": "e:transport",
+   "note": "Поліс закінчується за три місяці.",
+   "candidates": []
+  },
+  {
+   "id": 7,
+   "title": "Новий монітор",
+   "amount": 450,
+   "currency": "USD",
+   "kind": "out",
+   "due_month": "2026-11-01",
+   "approx": false,
+   "pool": "cushion",
+   "status": "done",
+   "actual": 420,
+   "done_on": "2026-11-19",
+   "category_id": "e:tech",
+   "note": "Знайшов дешевше.",
+   "candidates": []
+  }
+ ]
+}

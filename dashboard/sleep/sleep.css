@@ -1,0 +1,170 @@
+/* Розділ «Сон». Усе під #view-sleep (крім підказки .sl-tip у body), розкладка від ширини розділу (container queries). */
+#view-sleep {
+  container: sleep / inline-size;
+  /* тони снів: перевірена категоріальна палітра LIFE (та сама, що --k* у «Грошах») */
+  --sl-good: #1baf7a; --sl-neutral: #b3ad9f; --sl-strange: #6250d6; --sl-anxious: #eda100; --sl-nightmare: #e34948;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #view-sleep { --sl-good: #199e70; --sl-neutral: #5e594f; --sl-strange: #9085e9; --sl-anxious: #c98500; --sl-nightmare: #e66767; }
+}
+:root[data-theme="dark"] #view-sleep { --sl-good: #199e70; --sl-neutral: #5e594f; --sl-strange: #9085e9; --sl-anxious: #c98500; --sl-nightmare: #e66767; }
+
+#view-sleep .sl-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@container sleep (min-width: 760px) {
+  #view-sleep .sl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #view-sleep .sl-full { grid-column: 1 / -1; }
+}
+#view-sleep .card { min-width: 0; }
+#view-sleep .sl-warn { margin: 0 0 10px; font-size: 13px; color: var(--ink-2); }
+#view-sleep .sl-foot { margin: 12px 2px 8px; font-size: 12px; line-height: 1.45; color: var(--muted); }
+#view-sleep .sl-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+#view-sleep .sl-head h2 { margin: 0; }
+#view-sleep .sl-sub { margin: 4px 0 10px; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+#view-sleep .sl-sub b { font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; }
+#view-sleep .sl-m { display: flex; gap: 6px; align-items: flex-start; margin: 10px 0 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
+#view-sleep .sl-m .sl-i { width: 14px; height: 14px; margin-top: 1px; }
+#view-sleep .sl-empty { margin: 8px 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+#view-sleep .sl-note { margin: 8px 0; padding: 8px 10px; border-radius: 10px; font-size: 13px; line-height: 1.4; background: var(--surface-2); color: var(--ink-2); }
+#view-sleep .sl-i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+#view-sleep .up { color: var(--good-text); }
+#view-sleep .down { color: var(--critical); }
+#view-sleep .m { color: var(--muted); }
+#view-sleep .sl-seg { margin: 0; }
+#view-sleep .sl-seg button { padding: 4px 10px; font-size: 12.5px; }
+
+/* ---------- ніч ---------- */
+/* стрілки парою справа, дата й «Остання» ліворуч від них: стрілки не їдуть, коли гортаєш */
+#view-sleep .sl-nav { display: flex; align-items: center; gap: 8px; margin-left: auto; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+#view-sleep .sl-nav > span:not(.navpair) { white-space: nowrap; min-width: 108px; text-align: right; }
+/* «Остання» на останній ночі не зникає, а ховається: ширина не міняється, рядок не переноситься */
+#view-sleep .sl-nav .sl-back.is-off { visibility: hidden; }
+#view-sleep .sl-nav .sl-back { border: 0; background: var(--surface-2); height: 28px; border-radius: 8px; cursor: pointer; padding: 0 10px; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+#view-sleep .sl-big { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 8px 0 2px; }
+#view-sleep .sl-big b { font-size: 38px; font-weight: 650; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+#view-sleep .sl-big span { font-size: 13px; font-weight: 600; }
+#view-sleep .sl-times { margin: 2px 0 12px; font-size: 13.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+#view-sleep .sl-times b { color: var(--ink); font-weight: 650; }
+#view-sleep .sl-stage { display: flex; gap: 2px; height: 14px; border-radius: 7px; overflow: hidden; }
+#view-sleep .sl-stage i { display: block; min-width: 3px; }
+#view-sleep .sl-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 0; font-size: 12.5px; color: var(--ink-2); }
+#view-sleep .sl-legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+#view-sleep .sl-legend i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+#view-sleep .sl-legend b { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+#view-sleep .sl-legend em { font-style: normal; color: var(--muted); font-variant-numeric: tabular-nums; }
+#view-sleep .sl-legend i.ln { height: 2px; border-radius: 1px; background: var(--ink); width: 14px; }
+#view-sleep .sl-legend i.ln.dash { background: repeating-linear-gradient(90deg, var(--good) 0 4px, transparent 4px 7px); }
+#view-sleep .sl-legend i.bandi { background: color-mix(in srgb, var(--c-sleep) 14%, transparent); border: 1px dashed color-mix(in srgb, var(--c-sleep) 50%, transparent); }
+#view-sleep .sl-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+@container sleep (min-width: 420px) { #view-sleep .sl-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container sleep (min-width: 760px) and (max-width: 1100px) { #view-sleep .sl-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#view-sleep .sl-tile { display: flex; flex-direction: column; gap: 2px; padding: 10px; border-radius: 12px; background: var(--surface-2); min-width: 0; }
+#view-sleep .sl-tile .lbl, #view-sleep .sl-kpis .lbl { font-size: 11px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+#view-sleep .sl-tile b { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.15; }
+#view-sleep .sl-tile b small { font-size: 12px; font-weight: 600; color: var(--muted); }
+#view-sleep .sl-tile > small { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-variant-numeric: tabular-nums; }
+#view-sleep .sl-tile > small .sl-i { width: 12px; height: 12px; }
+
+/* ---------- огляд тижня ---------- */
+#view-sleep .sl-obs { margin: 8px 0 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 7px; font-size: 14px; line-height: 1.45; }
+#view-sleep .sl-obs b { font-weight: 650; font-variant-numeric: tabular-nums; }
+#view-sleep .sl-advice { margin: 14px 0 0; padding: 10px 12px; border-radius: 12px; font-size: 14px; line-height: 1.45; background: color-mix(in srgb, var(--c-sleep) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c-sleep) 28%, transparent); }
+
+/* ---------- графіки ---------- */
+#view-sleep .sl-chart { display: block; width: 100%; height: auto; margin-top: 8px; overflow: visible; }
+#view-sleep .sl-chart .g { stroke: var(--grid); stroke-width: 1; }
+#view-sleep .sl-chart .ax { fill: var(--muted); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+#view-sleep .sl-chart .nd { fill: var(--axis); font-size: 16px; }
+#view-sleep .sl-chart .goal { stroke: var(--good); stroke-width: 1.5; stroke-dasharray: 4 3; }
+#view-sleep .sl-chart .avg { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+#view-sleep .sl-chart .hit { fill: transparent; cursor: default; }
+#view-sleep .sl-chart .hit:hover { fill: color-mix(in srgb, var(--ink) 5%, transparent); }
+#view-sleep .sl-chart .band { fill: color-mix(in srgb, var(--c-sleep) 10%, transparent); stroke: color-mix(in srgb, var(--c-sleep) 40%, transparent); stroke-dasharray: 4 3; }
+#view-sleep .sl-chart .sl-bar { fill: var(--c-sleep); }
+#view-sleep .sl-chart .sl-bar.late { fill: var(--awake); }
+#view-sleep .sl-chart .ln { fill: none; stroke: var(--c-sleep); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+#view-sleep .sl-chart .pt { fill: var(--c-sleep); stroke: var(--surface); stroke-width: 2; }
+#view-sleep .sl-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; margin: 8px 0 4px; }
+@container sleep (min-width: 600px) { #view-sleep .sl-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+#view-sleep .sl-kpis > div { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+#view-sleep .sl-kpis b { font-size: 20px; font-weight: 650; font-variant-numeric: tabular-nums; }
+#view-sleep .sl-kpis small { font-size: 12px; }
+
+/* ---------- розподіл ---------- */
+#view-sleep .sl-mix { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@container sleep (min-width: 520px) and (max-width: 759px) { #view-sleep .sl-mix { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+#view-sleep h3 { margin: 0 0 6px; font-size: 12px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+#view-sleep .sl-donut { display: flex; align-items: center; gap: 14px; }
+#view-sleep .sl-donut svg { width: 92px; height: 92px; flex: none; transform: rotate(-90deg); }
+#view-sleep .sl-donut circle { fill: none; stroke-width: 14; }
+#view-sleep .sl-donut circle.bg { stroke: var(--surface-2); }
+#view-sleep .sl-donut ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; color: var(--ink-2); min-width: 0; flex: 1; }
+#view-sleep .sl-donut li { display: flex; align-items: center; gap: 6px; }
+#view-sleep .sl-donut li i { width: 9px; height: 9px; border-radius: 3px; flex: none; }
+#view-sleep .sl-donut li b { margin-left: auto; color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+
+/* ---------- відновлення ---------- */
+#view-sleep .sl-ready { display: flex; align-items: center; gap: 14px; margin: 8px 0 10px; }
+#view-sleep .sl-ready b { font-size: 18px; font-weight: 650; }
+#view-sleep .sl-ready .sl-sub { margin: 2px 0 0; }
+#view-sleep .sl-ring { position: relative; width: 76px; height: 76px; flex: none; }
+#view-sleep .sl-ring svg { width: 76px; height: 76px; transform: rotate(-90deg); }
+#view-sleep .sl-ring circle { fill: none; stroke-width: 10; }
+#view-sleep .sl-ring .bg { stroke: var(--surface-2); }
+#view-sleep .sl-ring .fg { stroke: var(--c-sleep); stroke-linecap: round; }
+#view-sleep .sl-ring span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; }
+#view-sleep .sl-formula { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 6px; }
+#view-sleep .sl-formula td { text-align: left; white-space: normal; padding: 5px 6px 5px 0; border-top: 1px solid var(--grid); vertical-align: top; line-height: 1.35; }
+#view-sleep .sl-formula td:first-child { font-weight: 600; white-space: nowrap; }
+#view-sleep .sl-formula td.n { font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#view-sleep .sl-sparks { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 8px; }
+#view-sleep .sl-spark h3 { display: flex; align-items: baseline; gap: 6px; margin: 0; }
+#view-sleep .sl-spark h3 b { font-size: 15px; letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums; }
+#view-sleep .sl-spark h3 small { font-size: 11.5px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); }
+#view-sleep .sl-spark .sl-chart { margin-top: 2px; }
+#view-sleep .sl-flag { display: flex; gap: 8px; margin: 10px 0 0; padding: 9px 11px; border-radius: 10px; font-size: 13px; line-height: 1.4; background: color-mix(in srgb, var(--warn) 12%, var(--surface)); border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); }
+
+/* ---------- сни ---------- */
+#view-sleep .sl-count { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+#view-sleep .sl-weeks { display: flex; align-items: flex-end; gap: 4px; height: 42px; margin: 4px 0 10px; }
+#view-sleep .sl-weeks i { flex: 1; background: var(--sl-strange); border-radius: 3px 3px 1px 1px; opacity: .85; }
+#view-sleep .sl-weeks i.z { background: var(--surface-2); opacity: 1; }
+#view-sleep .sl-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+#view-sleep .sl-chips button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--ink-2); border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+#view-sleep .sl-chips button.on { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+#view-sleep .sl-chips button i { width: 8px; height: 8px; border-radius: 50%; }
+#view-sleep .sl-chips button em { font-style: normal; opacity: .65; font-variant-numeric: tabular-nums; }
+#view-sleep .sl-tags button { font-weight: 500; }
+#view-sleep .sl-dlist { display: flex; flex-direction: column; gap: 6px; }
+#view-sleep .sl-dream { border-radius: 12px; background: var(--surface-2); padding: 0; }
+#view-sleep .sl-dream summary { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 9px 11px; cursor: pointer; list-style: none; }
+#view-sleep .sl-dream summary::-webkit-details-marker { display: none; }
+#view-sleep .sl-dream summary .dt { font-size: 12px; font-weight: 650; color: var(--muted); font-variant-numeric: tabular-nums; }
+#view-sleep .sl-dream summary b { font-size: 14px; font-weight: 600; flex: 1 1 140px; min-width: 0; }
+#view-sleep .sl-dream .tone { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink-2); }
+#view-sleep .sl-dream .tone i { width: 8px; height: 8px; border-radius: 50%; }
+#view-sleep .sl-dream p { margin: 0 11px 8px; font-size: 13.5px; line-height: 1.5; }
+#view-sleep .sl-dream p.body { color: var(--ink-2); white-space: pre-line; }
+#view-sleep .sl-dream p.meta { font-size: 12px; color: var(--muted); }
+#view-sleep .sl-dream p.night { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* ---------- кореляції ---------- */
+#view-sleep .sl-tbl { overflow-x: auto; }
+#view-sleep .sl-corr table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px; }
+#view-sleep .sl-corr th { text-align: left; font-size: 11px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 6px 8px 6px 0; }
+#view-sleep .sl-corr td { text-align: left; white-space: normal; padding: 7px 8px 7px 0; border-top: 1px solid var(--grid); vertical-align: middle; }
+#view-sleep .sl-corr td b { font-weight: 650; font-variant-numeric: tabular-nums; margin-right: 6px; }
+#view-sleep .sl-corr td small { font-size: 12px; color: var(--ink-2); }
+#view-sleep .sl-corr td.strong b { color: var(--c-sleep); }
+#view-sleep .sl-corr td.wait { white-space: nowrap; }
+#view-sleep .sl-corr td.wait small { color: var(--muted); font-variant-numeric: tabular-nums; margin-left: 6px; }
+#view-sleep .sl-corr .bar { display: inline-block; vertical-align: middle; width: 56px; height: 5px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+#view-sleep .sl-corr .bar i { display: block; height: 100%; background: var(--axis); }
+#view-sleep .sl-corr tr.sep td { border-top: 2px solid var(--grid); }
+
+.sl-tip { position: fixed; z-index: 60; pointer-events: none; max-width: 260px; padding: 8px 10px; border-radius: 10px; background: var(--ink); color: var(--surface); font-size: 12.5px; line-height: 1.4; box-shadow: var(--shadow); font-variant-numeric: tabular-nums; }
+.sl-tip b { font-weight: 650; }
+.sl-tip .m { opacity: .7; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #view-sleep .sl-dream[open] p { animation: rise .25s ease both; }
+}

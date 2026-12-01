@@ -1,0 +1,894 @@
+{
+ "target": {
+  "since": "2026-10-01",
+  "kcal": 2000,
+  "protein": 120,
+  "fat_min": 60,
+  "fat_max": 70,
+  "carbs": 220,
+  "fiber": 30,
+  "fluid_ml": 2000
+ },
+ "recipes": [
+  {
+   "id": 1,
+   "title": "Курка з булгуром і запеченими овочами",
+   "url": "https://www.tiktok.com/@demo.kitchen/video/1",
+   "source": "tiktok",
+   "author": "demo.kitchen",
+   "tags": [],
+   "status": "done",
+   "saved_at": "2026-02-21T08:07:00Z",
+   "cover": null,
+   "mp": {
+    "name": "Курка з булгуром і запеченими овочами",
+    "emoji": "🍗",
+    "slot": "lunch",
+    "batch": 4,
+    "keeps": 4,
+    "est": false,
+    "box": {
+     "label": "1 контейнер",
+     "kcal": 560,
+     "protein": 44,
+     "fat": 14,
+     "carbs": 62,
+     "fiber": 7
+    }
+   },
+   "nutrition": {
+    "kcal": 560,
+    "protein": 44,
+    "fat": 14,
+    "carbs": 62,
+    "per": "порцію"
+   },
+   "lead": "Мілпреп на 4 дні: тримається в холодильнику і смачний холодним.",
+   "time": "40 хв",
+   "ingredients": [
+    "Куряче філе 700 г",
+    "Булгур 250 г",
+    "Перець і цукіні 600 г",
+    "Спеції за смаком"
+   ]
+  },
+  {
+   "id": 2,
+   "title": "Сирники в духовці без борошна",
+   "url": "https://www.instagram.com/p/demo2",
+   "source": "instagram",
+   "author": "demo.kitchen",
+   "tags": [],
+   "status": "done",
+   "saved_at": "2026-02-16T09:14:00Z",
+   "cover": null,
+   "mp": {
+    "name": "Сирники в духовці без борошна",
+    "emoji": "🥞",
+    "slot": "breakfast",
+    "batch": 4,
+    "keeps": 3,
+    "est": false,
+    "box": {
+     "label": "3 сирники",
+     "kcal": 340,
+     "protein": 32,
+     "fat": 10,
+     "carbs": 28,
+     "fiber": 1
+    }
+   },
+   "nutrition": {
+    "kcal": 320,
+    "protein": 28,
+    "fat": 9,
+    "carbs": 30,
+    "per": "порцію"
+   },
+   "lead": "Білкові сирники на сніданок на кілька днів.",
+   "time": "40 хв",
+   "ingredients": [
+    "Кисломолочний сир 5% 500 г",
+    "Яйця 2 шт",
+    "Манка 3 ст. л."
+   ]
+  },
+  {
+   "id": 3,
+   "title": "Сочевичний суп з томатами",
+   "url": "https://youtube.com/watch?v=demo3",
+   "source": "youtube",
+   "author": "demo.kitchen",
+   "tags": [],
+   "status": "done",
+   "saved_at": "2026-10-11T09:21:00Z",
+   "cover": null,
+   "mp": {
+    "name": "Сочевичний суп з томатами",
+    "emoji": "🍲",
+    "slot": "lunch",
+    "batch": 6,
+    "keeps": 4,
+    "est": false,
+    "box": {
+     "label": "400 мл",
+     "kcal": 330,
+     "protein": 20,
+     "fat": 6,
+     "carbs": 46,
+     "fiber": 12
+    }
+   },
+   "nutrition": {
+    "kcal": 380,
+    "protein": 22,
+    "fat": 8,
+    "carbs": 54,
+    "per": "порцію"
+   },
+   "lead": "Густий суп, який добре переживає відключення світла.",
+   "time": "40 хв",
+   "ingredients": [
+    "Червона сочевиця 250 г",
+    "Томати у власному соку 400 г",
+    "Морква і цибуля 2 шт"
+   ]
+  },
+  {
+   "id": 4,
+   "title": "Індичка з гречкою і грибами",
+   "url": "https://www.instagram.com/p/demo4",
+   "source": "instagram",
+   "author": "demo.kitchen",
+   "tags": [],
+   "status": "done",
+   "saved_at": "2026-10-28T11:28:00Z",
+   "cover": null,
+   "mp": {
+    "name": "Індичка з гречкою і грибами",
+    "emoji": "🍄",
+    "slot": "lunch",
+    "batch": 4,
+    "keeps": 4,
+    "est": false,
+    "box": {
+     "label": "1 контейнер",
+     "kcal": 520,
+     "protein": 46,
+     "fat": 12,
+     "carbs": 52,
+     "fiber": 6
+    }
+   },
+   "nutrition": {
+    "kcal": 540,
+    "protein": 46,
+    "fat": 12,
+    "carbs": 58,
+    "per": "порцію"
+   },
+   "lead": "Ситна вечеря, яку не шкода розігріти втретє.",
+   "time": "40 хв",
+   "ingredients": [
+    "Філе індички 600 г",
+    "Гречка 250 г",
+    "Печериці 400 г",
+    "Цибуля 1 шт"
+   ]
+  },
+  {
+   "id": 5,
+   "title": "Боул з лососем, рисом і едамаме",
+   "url": "https://www.tiktok.com/@demo.kitchen/video/5",
+   "source": "tiktok",
+   "author": "demo.kitchen",
+   "tags": [],
+   "status": "done",
+   "saved_at": "2026-01-09T12:35:00Z",
+   "cover": null,
+   "mp": {
+    "name": "Боул з лососем, рисом і едамаме",
+    "emoji": "🍣",
+    "slot": "lunch",
+    "batch": 3,
+    "keeps": 2,
+    "est": false,
+    "box": {
+     "label": "1 боул",
+     "kcal": 610,
+     "protein": 38,
+     "fat": 20,
+     "carbs": 64,
+     "fiber": 5
+    }
+   },
+   "nutrition": {
+    "kcal": 620,
+    "protein": 38,
+    "fat": 22,
+    "carbs": 64,
+    "per": "порцію"
+   },
+   "lead": "Холодний боул, у якому все готується за 20 хвилин.",
+   "time": "30 хв",
+   "ingredients": [
+    "Лосось 400 г",
+    "Рис для суші 200 г",
+    "Едамаме 200 г",
+    "Огірок і авокадо по 1 шт",
+    "Соєвий соус 3 ст. л."
+   ]
+  },
+  {
+   "id": 6,
+   "title": "Омлет-маффіни з овочами",
+   "url": "https://www.instagram.com/p/demo6",
+   "source": "instagram",
+   "author": "demo.kitchen",
+   "tags": [],
+   "status": "done",
+   "saved_at": "2026-11-21T13:42:00Z",
+   "cover": null,
+   "mp": {
+    "name": "Омлет-маффіни з овочами",
+    "emoji": "🧁",
+    "slot": "breakfast",
+    "batch": 4,
+    "keeps": 4,
+    "est": false,
+    "box": {
+     "label": "3 маффіни",
+     "kcal": 270,
+     "protein": 24,
+     "fat": 16,
+     "carbs": 6,
+     "fiber": 2
+    }
+   },
+   "nutrition": {
+    "kcal": 240,
+    "protein": 19,
+    "fat": 15,
+    "carbs": 6,
+    "per": "порцію"
+   },
+   "lead": "Дванадцять маффінів на тиждень сніданків.",
+   "time": "30 хв",
+   "ingredients": [
+    "Яйця 10 шт",
+    "Шпинат 100 г",
+    "Перець 1 шт",
+    "Твердий сир 80 г"
+   ]
+  },
+  {
+   "id": 7,
+   "title": "Чилі кон карне",
+   "url": "https://youtube.com/watch?v=demo7",
+   "source": "youtube",
+   "author": "demo.kitchen",
+   "tags": [],
+   "status": "done",
+   "saved_at": "2026-07-10T13:49:00Z",
+   "cover": null,
+   "mp": {
+    "name": "Чилі кон карне",
+    "emoji": "🌶",
+    "slot": "lunch",
+    "batch": 5,
+    "keeps": 5,
+    "est": false,
+    "box": {
+     "label": "1 контейнер",
+     "kcal": 540,
+     "protein": 40,
+     "fat": 16,
+     "carbs": 54,
+     "fiber": 13
+    }
+   },
+   "nutrition": {
+    "kcal": 590,
+    "protein": 42,
+    "fat": 20,
+    "carbs": 56,
+    "per": "порцію"
+   },
+   "lead": "Великий казан на тиждень, смачніший на другий день.",
+   "time": "1 год",
+   "ingredients": [
+    "Яловичий фарш 700 г",
+    "Червона квасоля 2 банки",
+    "Томати 800 г",
+    "Кукурудза 1 банка",
+    "Спеції чилі 2 ч. л."
+   ]
+  },
+  {
+   "id": 8,
+   "title": "Грецький салат з куркою",
+   "url": "https://example.com/recipe/8",
+   "source": "web",
+   "author": null,
+   "tags": [],
+   "status": "done",
+   "saved_at": "2026-06-08T14:56:00Z",
+   "cover": null,
+   "mp": {
+    "name": "Грецький салат з куркою",
+    "emoji": "🥗",
+    "slot": "lunch",
+    "batch": 2,
+    "keeps": 2,
+    "est": false,
+    "box": {
+     "label": "1 миска",
+     "kcal": 410,
+     "protein": 36,
+     "fat": 22,
+     "carbs": 14,
+     "fiber": 4
+    }
+   },
+   "nutrition": {
+    "kcal": 430,
+    "protein": 36,
+    "fat": 24,
+    "carbs": 14,
+    "per": "порцію"
+   },
+   "lead": "Обід, який не треба розігрівати.",
+   "time": "25 хв",
+   "ingredients": [
+    "Куряче філе 400 г",
+    "Огірки й томати 600 г",
+    "Фета 150 г",
+    "Оливки 80 г"
+   ]
+  },
+  {
+   "id": 9,
+   "title": "Протеїнові панкейки з бананом",
+   "url": "https://www.tiktok.com/@demo.kitchen/video/9",
+   "source": "tiktok",
+   "author": "demo.kitchen",
+   "tags": [],
+   "status": "done",
+   "saved_at": "2026-05-25T15:03:00Z",
+   "cover": null,
+   "mp": {
+    "name": "Протеїнові панкейки з бананом",
+    "emoji": "🥞",
+    "slot": "breakfast",
+    "batch": 3,
+    "keeps": 3,
+    "est": false,
+    "box": {
+     "label": "4 панкейки",
+     "kcal": 380,
+     "protein": 30,
+     "fat": 8,
+     "carbs": 46,
+     "fiber": 4
+    }
+   },
+   "nutrition": {
+    "kcal": 310,
+    "protein": 26,
+    "fat": 7,
+    "carbs": 34,
+    "per": "порцію"
+   },
+   "lead": "Три інгредієнти, десять хвилин.",
+   "time": "10 хв",
+   "ingredients": [
+    "Банан 1 шт",
+    "Яйця 2 шт",
+    "Протеїн 30 г"
+   ]
+  },
+  {
+   "id": 10,
+   "title": "Тушкована капуста з ковбасками",
+   "url": "https://youtube.com/watch?v=demo10",
+   "source": "youtube",
+   "author": "demo.kitchen",
+   "tags": [],
+   "status": "done",
+   "saved_at": "2026-04-02T16:10:00Z",
+   "cover": null,
+   "mp": {
+    "name": "Тушкована капуста з ковбасками",
+    "emoji": "🥬",
+    "slot": "lunch",
+    "batch": 4,
+    "keeps": 4,
+    "est": false,
+    "box": {
+     "label": "1 контейнер",
+     "kcal": 450,
+     "protein": 22,
+     "fat": 28,
+     "carbs": 24,
+     "fiber": 7
+    }
+   },
+   "nutrition": {
+    "kcal": 480,
+    "protein": 24,
+    "fat": 28,
+    "carbs": 30,
+    "per": "порцію"
+   },
+   "lead": "Бабусин рецепт, який добре стоїть у холодильнику.",
+   "time": "1 год",
+   "ingredients": [
+    "Капуста 1 кг",
+    "Ковбаски 400 г",
+    "Морква 2 шт",
+    "Томатна паста 2 ст. л."
+   ]
+  },
+  {
+   "id": 11,
+   "title": "Шакшука",
+   "url": "https://www.instagram.com/p/demo11",
+   "source": "instagram",
+   "author": "demo.kitchen",
+   "tags": [],
+   "status": "done",
+   "saved_at": "2026-03-17T18:17:00Z",
+   "cover": null,
+   "mp": {
+    "name": "Шакшука",
+    "emoji": "🍳",
+    "slot": "breakfast",
+    "batch": 2,
+    "keeps": 2,
+    "est": false,
+    "box": {
+     "label": "½ сковорідки",
+     "kcal": 300,
+     "protein": 20,
+     "fat": 18,
+     "carbs": 14,
+     "fiber": 4
+    }
+   },
+   "nutrition": {
+    "kcal": 360,
+    "protein": 20,
+    "fat": 22,
+    "carbs": 18,
+    "per": "порцію"
+   },
+   "lead": "Сніданок на вихідні з однієї сковороди.",
+   "time": "25 хв",
+   "ingredients": [
+    "Яйця 4 шт",
+    "Томати 500 г",
+    "Перець 2 шт",
+    "Кумин і паприка по 1 ч. л."
+   ]
+  },
+  {
+   "id": 12,
+   "title": "Курячий суп з локшиною",
+   "url": "https://example.com/recipe/12",
+   "source": "web",
+   "author": null,
+   "tags": [],
+   "status": "done",
+   "saved_at": "2026-09-27T06:24:00Z",
+   "cover": null,
+   "mp": {
+    "name": "Курячий суп з локшиною",
+    "emoji": "🍜",
+    "slot": "lunch",
+    "batch": 6,
+    "keeps": 4,
+    "est": false,
+    "box": {
+     "label": "400 мл",
+     "kcal": 290,
+     "protein": 24,
+     "fat": 6,
+     "carbs": 32,
+     "fiber": 2
+    }
+   },
+   "nutrition": {
+    "kcal": 340,
+    "protein": 28,
+    "fat": 9,
+    "carbs": 34,
+    "per": "порцію"
+   },
+   "lead": "Коли застуда чи просто холодно.",
+   "time": "1 год",
+   "ingredients": [
+    "Курячі стегна 600 г",
+    "Локшина 150 г",
+    "Морква, селера, цибуля по 1 шт"
+   ]
+  },
+  {
+   "id": 9001,
+   "title": "Йогурт з горіхами й медом",
+   "url": null,
+   "source": "manual",
+   "author": null,
+   "tags": [],
+   "status": "done",
+   "saved_at": "2026-10-22T10:00:00+00:00",
+   "cover": null,
+   "mp": {
+    "name": "Йогурт з горіхами й медом",
+    "emoji": "🍯",
+    "slot": "snack",
+    "batch": 4,
+    "keeps": 4,
+    "est": true,
+    "box": {
+     "label": "1 склянка",
+     "kcal": 250,
+     "protein": 14,
+     "fat": 10,
+     "carbs": 26,
+     "fiber": 2
+    }
+   },
+   "nutrition": null,
+   "lead": null,
+   "time": null,
+   "ingredients": null
+  },
+  {
+   "id": 9002,
+   "title": "Вівсяне печиво з яблуком",
+   "url": null,
+   "source": "manual",
+   "author": null,
+   "tags": [],
+   "status": "done",
+   "saved_at": "2026-10-22T10:00:00+00:00",
+   "cover": null,
+   "mp": {
+    "name": "Вівсяне печиво з яблуком",
+    "emoji": "🍪",
+    "slot": "snack",
+    "batch": 6,
+    "keeps": 5,
+    "est": true,
+    "box": {
+     "label": "3 печива",
+     "kcal": 220,
+     "protein": 6,
+     "fat": 7,
+     "carbs": 34,
+     "fiber": 4
+    }
+   },
+   "nutrition": null,
+   "lead": null,
+   "time": null,
+   "ingredients": null
+  }
+ ],
+ "presets": [
+  {
+   "id": 1,
+   "name": "Омлет-маффіни з овочами",
+   "meal": "breakfast",
+   "portion": "3 маффіни",
+   "kcal": 270,
+   "protein": 24,
+   "fat": 16,
+   "carbs": 6,
+   "fiber": 2,
+   "batch_date": "2026-11-29",
+   "servings": 5,
+   "active": true,
+   "note": null,
+   "plan_id": "2",
+   "recipe_id": "6",
+   "emoji": "🧁"
+  },
+  {
+   "id": 2,
+   "name": "Курка з булгуром і запеченими овочами",
+   "meal": "lunch",
+   "portion": "1 контейнер",
+   "kcal": 560,
+   "protein": 44,
+   "fat": 14,
+   "carbs": 62,
+   "fiber": 7,
+   "batch_date": "2026-11-29",
+   "servings": 5,
+   "active": true,
+   "note": null,
+   "plan_id": "2",
+   "recipe_id": "1",
+   "emoji": "🍗"
+  },
+  {
+   "id": 3,
+   "name": "Чилі кон карне",
+   "meal": "dinner",
+   "portion": "1 контейнер",
+   "kcal": 540,
+   "protein": 40,
+   "fat": 16,
+   "carbs": 54,
+   "fiber": 13,
+   "batch_date": "2026-11-29",
+   "servings": 5,
+   "active": true,
+   "note": null,
+   "plan_id": "2",
+   "recipe_id": "7",
+   "emoji": "🌶"
+  },
+  {
+   "id": 4,
+   "name": "Йогурт з горіхами й медом",
+   "meal": "snack",
+   "portion": "1 склянка",
+   "kcal": 250,
+   "protein": 14,
+   "fat": 10,
+   "carbs": 26,
+   "fiber": 2,
+   "batch_date": "2026-11-29",
+   "servings": 4,
+   "active": true,
+   "note": null,
+   "plan_id": "2",
+   "recipe_id": "9001",
+   "emoji": "🍯"
+  },
+  {
+   "id": 5,
+   "name": "Сирники в духовці без борошна",
+   "meal": "breakfast",
+   "portion": "3 сирники",
+   "kcal": 340,
+   "protein": 32,
+   "fat": 10,
+   "carbs": 28,
+   "fiber": 1,
+   "batch_date": "2026-11-22",
+   "servings": 4,
+   "active": false,
+   "note": null,
+   "plan_id": null,
+   "recipe_id": "2",
+   "emoji": "🥞"
+  },
+  {
+   "id": 6,
+   "name": "Індичка з гречкою і грибами",
+   "meal": "lunch",
+   "portion": "1 контейнер",
+   "kcal": 520,
+   "protein": 46,
+   "fat": 12,
+   "carbs": 52,
+   "fiber": 6,
+   "batch_date": "2026-11-22",
+   "servings": 4,
+   "active": false,
+   "note": null,
+   "plan_id": null,
+   "recipe_id": "4",
+   "emoji": "🍄"
+  },
+  {
+   "id": 7,
+   "name": "Сочевичний суп з томатами",
+   "meal": "dinner",
+   "portion": "400 мл",
+   "kcal": 330,
+   "protein": 20,
+   "fat": 6,
+   "carbs": 46,
+   "fiber": 12,
+   "batch_date": "2026-11-22",
+   "servings": 6,
+   "active": false,
+   "note": null,
+   "plan_id": null,
+   "recipe_id": "3",
+   "emoji": "🍲"
+  }
+ ],
+ "plans": [
+  {
+   "id": 3,
+   "title": "Наступний тиждень: супи",
+   "status": "planned",
+   "cook_on": "2026-12-06",
+   "items": [
+    {
+     "ref": "recipe:9",
+     "title": "Протеїнові панкейки з бананом",
+     "emoji": "🥞",
+     "meal": "breakfast",
+     "boxes": 4,
+     "label": "4 панкейки",
+     "kcal": 380,
+     "protein": 30,
+     "fat": 8,
+     "carbs": 46,
+     "fiber": 4
+    },
+    {
+     "ref": "recipe:12",
+     "title": "Курячий суп з локшиною",
+     "emoji": "🍜",
+     "meal": "lunch",
+     "boxes": 5,
+     "label": "400 мл",
+     "kcal": 290,
+     "protein": 24,
+     "fat": 6,
+     "carbs": 32,
+     "fiber": 2
+    },
+    {
+     "ref": "recipe:10",
+     "title": "Тушкована капуста з ковбасками",
+     "emoji": "🥬",
+     "meal": "dinner",
+     "boxes": 4,
+     "label": "1 контейнер",
+     "kcal": 450,
+     "protein": 22,
+     "fat": 28,
+     "carbs": 24,
+     "fiber": 7
+    },
+    {
+     "ref": "recipe:9002",
+     "title": "Вівсяне печиво з яблуком",
+     "emoji": "🍪",
+     "meal": "snack",
+     "boxes": 6,
+     "label": "3 печива",
+     "kcal": 220,
+     "protein": 6,
+     "fat": 7,
+     "carbs": 34,
+     "fiber": 4
+    }
+   ],
+   "note": null,
+   "data": {
+    "source": "dashboard"
+   },
+   "created_at": "2026-11-30T10:00:00+00:00",
+   "updated_at": "2026-11-30T10:00:00+00:00"
+  },
+  {
+   "id": 2,
+   "title": "Класика: курка й чилі",
+   "status": "cooked",
+   "cook_on": "2026-11-29",
+   "items": [
+    {
+     "ref": "recipe:6",
+     "title": "Омлет-маффіни з овочами",
+     "emoji": "🧁",
+     "meal": "breakfast",
+     "boxes": 5,
+     "label": "3 маффіни",
+     "kcal": 270,
+     "protein": 24,
+     "fat": 16,
+     "carbs": 6,
+     "fiber": 2
+    },
+    {
+     "ref": "recipe:1",
+     "title": "Курка з булгуром і запеченими овочами",
+     "emoji": "🍗",
+     "meal": "lunch",
+     "boxes": 5,
+     "label": "1 контейнер",
+     "kcal": 560,
+     "protein": 44,
+     "fat": 14,
+     "carbs": 62,
+     "fiber": 7
+    },
+    {
+     "ref": "recipe:7",
+     "title": "Чилі кон карне",
+     "emoji": "🌶",
+     "meal": "dinner",
+     "boxes": 5,
+     "label": "1 контейнер",
+     "kcal": 540,
+     "protein": 40,
+     "fat": 16,
+     "carbs": 54,
+     "fiber": 13
+    },
+    {
+     "ref": "recipe:9001",
+     "title": "Йогурт з горіхами й медом",
+     "emoji": "🍯",
+     "meal": "snack",
+     "boxes": 4,
+     "label": "1 склянка",
+     "kcal": 250,
+     "protein": 14,
+     "fat": 10,
+     "carbs": 26,
+     "fiber": 2
+    }
+   ],
+   "note": null,
+   "data": {
+    "source": "dashboard"
+   },
+   "created_at": "2026-11-28T10:00:00+00:00",
+   "updated_at": "2026-11-29T10:00:00+00:00"
+  },
+  {
+   "id": 1,
+   "title": "Швидкий, якщо мало часу",
+   "status": "idea",
+   "cook_on": null,
+   "items": [
+    {
+     "ref": "recipe:11",
+     "title": "Шакшука",
+     "emoji": "🍳",
+     "meal": "breakfast",
+     "boxes": 2,
+     "label": "½ сковорідки",
+     "kcal": 300,
+     "protein": 20,
+     "fat": 18,
+     "carbs": 14,
+     "fiber": 4
+    },
+    {
+     "ref": "recipe:8",
+     "title": "Грецький салат з куркою",
+     "emoji": "🥗",
+     "meal": "lunch",
+     "boxes": 3,
+     "label": "1 миска",
+     "kcal": 410,
+     "protein": 36,
+     "fat": 22,
+     "carbs": 14,
+     "fiber": 4
+    },
+    {
+     "ref": "recipe:5",
+     "title": "Боул з лососем, рисом і едамаме",
+     "emoji": "🍣",
+     "meal": "dinner",
+     "boxes": 3,
+     "label": "1 боул",
+     "kcal": 610,
+     "protein": 38,
+     "fat": 20,
+     "carbs": 64,
+     "fiber": 5
+    }
+   ],
+   "note": null,
+   "data": {
+    "source": "dashboard"
+   },
+   "created_at": "2026-11-11T10:00:00+00:00",
+   "updated_at": "2026-11-11T10:00:00+00:00"
+  }
+ ],
+ "at": "2026-12-01T18:00:00+00:00"
+}

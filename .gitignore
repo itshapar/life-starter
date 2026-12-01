@@ -1,0 +1,21 @@
+.DS_Store
+.env
+.env.*
+supabase/.temp/
+supabase/.branches/
+.vercel/
+dashboard/.vercel/
+# дампи й локальні бази: у них твої дані
+supabase/seed.sql
+*.dump
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+# експорти здоров'я й банку
+*.csv
+*.xlsx
+*.zip
+# кеш Python
+__pycache__/
+*.pyc

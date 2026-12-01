@@ -1,0 +1,9 @@
+#!/bin/sh
+# Перед кожним push: уся історія, автори й повідомлення комітів.
+set -e
+python3 -I -B tools/check_private.py --history
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --redact --no-banner -c .gitleaks.toml
+else
+  echo "! gitleaks не встановлено (brew install gitleaks): історію на секрети перевірив лише check_private.py" >&2
+fi

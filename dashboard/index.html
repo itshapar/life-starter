@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Content-Security-Policy: скрипти й шрифти лише з цього сайту, запити лише до твого проєкту Supabase
+       (PROJECT-REF заміни на ref проєкту тут, у vercel.json і _headers). Якщо підкинутий текст колись
+       потрапить у сторінку як HTML, чужий скрипт не виконається і нікуди не відправить сесію. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://PROJECT-REF.supabase.co wss://PROJECT-REF.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>LIFE</title>
+  <meta name="description" content="LIFE: особистий дашборд. Сон, їжа, гроші, здоров'я, звички, нотатки в одному місці">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f1ece2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13120f" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="LIFE">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css?v=1">
+  <link rel="stylesheet" href="/money/money.css?v=1">
+  <script src="/theme-boot.js"></script>
+</head>
+<body>
+  <div id="app">
+    <section id="login" class="login" hidden>
+      <div class="login-card">
+        <div class="brand"><img src="/icons/icon.svg" alt="">LIFE</div>
+        <p class="muted">Приватний простір. Пришлю посилання для входу на пошту власника.</p>
+        <form id="login-form" autocomplete="on">
+          <label for="email">Пошта</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required>
+          <button type="submit" class="btn primary wide">Надіслати посилання</button>
+        </form>
+        <p class="muted small">Після посилання: при першому вході підключиш застосунок-автентифікатор на телефоні (Google Authenticator, 1Password чи інший), далі щоразу код з нього.</p>
+        <p id="login-msg" class="msg" role="status"></p>
+        <button type="button" id="demo-login" class="btn ghost wide demo-login">Подивитись демо з вигаданими даними</button>
+      </div>
+    </section>
+
+    <section id="mfa" class="login" hidden>
+      <div class="login-card">
+        <div class="brand"><img src="/icons/icon.svg" alt="">LIFE</div>
+        <div id="mfa-body"></div>
+        <p id="mfa-msg" class="msg" role="status"></p>
+        <button type="button" id="mfa-logout" class="btn ghost wide">Вийти</button>
+      </div>
+    </section>
+
+    <section id="main" hidden>
+      <header class="top">
+        <button id="back" class="icon-btn ghost-btn" aria-label="Назад" hidden>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="top-title">
+          <h1 id="view-title">День</h1>
+          <p id="freshness" class="muted small"></p>
+        </div>
+        <div id="theme-quick" class="theme-quick" role="group" aria-label="Тема">
+          <button type="button" data-theme-set="auto" title="Тема як у системі" aria-label="Тема як у системі"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+          <button type="button" data-theme-set="light" title="Світла тема" aria-label="Світла тема"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="3.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          <button type="button" data-theme-set="dark" title="Темна тема" aria-label="Темна тема"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+        </div>
+        <button id="demo-btn" class="demo-btn" type="button" aria-label="Увімкнути демо-режим: вигадані дані замість справжніх">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span>Демо</span>
+        </button>
+        <button id="refresh" class="icon-btn" aria-label="Оновити">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="open-settings" class="icon-btn" aria-label="Налаштування">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+      </header>
+
+      <main>
+        <div id="demo-db" class="demo-db" role="status" hidden><b>У базі лежать демо-дані.</b><span>Вигадані записи стартера змішані з твоїми.</span><button type="button" id="demo-db-go" class="btn ghost">Прибрати</button></div>
+        <div id="sample-note" class="sample-note" role="note" hidden></div>
+        <div id="view-today" class="view"></div>
+        <div id="view-trends" class="view" hidden></div>
+        <div id="view-know" class="view" hidden></div>
+        <div id="view-notes" class="view" hidden></div>
+        <div id="well-now" class="well-now hue-health" hidden></div>
+        <div id="well-tabs" class="well-tabs hue-health" hidden></div>
+        <div id="view-meds" class="view hue-meds" hidden></div>
+        <div id="view-health" class="view hue-health" hidden></div>
+        <div id="view-diary" class="view hue-diary" hidden></div>
+        <div id="view-pet" class="view hue-pet" hidden></div>
+        <div id="view-food" class="view hue-food" hidden></div>
+        <div id="view-money" class="view hue-money" hidden></div>
+        <div id="view-moneyx" class="view hue-money" hidden></div>
+        <div id="view-car" class="view hue-car" hidden></div>
+        <div id="view-mac" class="view hue-mac" hidden></div>
+        <div id="view-scooter" class="view hue-scooter" hidden></div>
+        <div id="view-settings" class="view" hidden></div>
+      </main>
+
+      <nav class="tabs" aria-label="Розділи">
+        <div class="side-brand side-only"><img src="/icons/icon.svg" alt="">LIFE</div>
+        <button data-tab="today" class="tab active">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2M12 19.5v2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M2.5 12h2M19.5 12h2M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>День</span>
+        </button>
+        <button data-tab="trends" class="tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Тренди</span>
+        </button>
+        <button data-tab="me" class="tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Я</span>
+        </button>
+        <button data-tab="know" class="tab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10v16H5.5A1.5 1.5 0 0 1 4 18.5zM14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span>Знання</span>
+        </button>
+        <!-- лише на десктопі: розділи Знань одразу в меню (app.js, buildSide) -->
+        <div id="side-secs" class="side-secs side-only"></div>
+      </nav>
+    </section>
+  </div>
+
+  <dialog id="note-sheet" class="sheet" aria-label="Нотатка"></dialog>
+
+  <script src="/config.local.js"></script>
+  <script src="/config.js"></script>
+  <!-- supabase-js 2.118.0 лежить поруч (vendor/), хеш звірено з офіційним пакетом:
+       сторінка не залежить від CDN, а підмінений файл браузер не виконає. -->
+  <script src="/vendor/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK"></script>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

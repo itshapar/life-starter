@@ -1,0 +1,10 @@
+#!/bin/sh
+# Перед кожним комітом: приватні маркери, загальні правила й секрети в тому, що йде в коміт.
+# Увімкнути один раз після клонування: git config core.hooksPath .githooks
+set -e
+python3 -I -B tools/check_private.py --staged
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --pre-commit --staged --redact --no-banner -c .gitleaks.toml
+else
+  echo "! gitleaks не встановлено (brew install gitleaks): секрети перевірив лише check_private.py" >&2
+fi

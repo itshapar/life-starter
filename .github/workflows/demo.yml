@@ -1,0 +1,40 @@
+# Публічне демо на GitHub Pages: дашборд з вигаданими даними, без бази і без входу.
+# Збирає tools/build_pages_demo.py (порожній config.local.js, відносні шляхи, CSP лише на сам сайт).
+# Увімкнути: Settings → Pages → Build and deployment → Source: GitHub Actions. Адреса: https://<логін>.github.io/<репозиторій>/
+# У своїй копії з підключеною базою цей workflow не потрібен: видали файл або не вмикай Pages.
+name: demo
+on:
+  push:
+    branches: [main]
+    paths: ['dashboard/**', 'tools/build_pages_demo.py', '.github/workflows/demo.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0, закріплено за комітом
+        with:
+          persist-credentials: false
+      - name: Зібрати демо і перевірити, що в ньому немає адреси бази й ключів
+        run: python3 -I -B tools/build_pages_demo.py _site --check
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

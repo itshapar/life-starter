@@ -1,0 +1,18 @@
+# Стандартні правила gitleaks + ключі, яких у стандартних може не бути.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "supabase-secret-key"
+description = "Секретний ключ Supabase"
+regex = '''\bsb_secret_[A-Za-z0-9_-]{16,}'''
+
+[[rules]]
+id = "supabase-publishable-key"
+description = "Publishable key конкретного проєкту Supabase (у шаблоні має бути порожньо)"
+regex = '''\bsb_publishable_[A-Za-z0-9_-]{16,}'''
+
+[[rules]]
+id = "groq-api-key"
+description = "Ключ Groq"
+regex = '''\bgsk_[A-Za-z0-9]{20,}'''

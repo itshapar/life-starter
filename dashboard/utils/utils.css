@@ -1,0 +1,159 @@
+/* Розділ «Комуналка»: період, сума, категорії з іконками, місяці року.
+   Усе під #view-utils, розкладка від ширини розділу (container queries). У темній темі жовтий лише суцільний:
+   підкладка іконки світла там суцільна, а не прозора. */
+#view-utils {
+  container: utils / inline-size;
+  --ut-power: #c98a00;
+  --ut-heat: #c4532d;
+  --ut-water: #2a78d6;
+  --ut-tpv: #4a774b;
+  --ut-upkeep: #6250d6;
+  --ut-other: #8a8477;
+  --ut-nosplit: #b3ab9b;
+  --ut-night: #4f5f86;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #view-utils { --ut-power: #f6c744; --ut-heat: #ef8a5e; --ut-water: #6aa8ec; --ut-tpv: #82b882; --ut-upkeep: #a195f2; --ut-other: #9a9486; --ut-nosplit: #5c574d; --ut-night: #8d9cc8; }
+  :root:not([data-theme="light"]) #view-utils .ut-ic.ut-c-power { background: var(--ut-power); color: #221f1a; }
+}
+:root[data-theme="dark"] #view-utils { --ut-power: #f6c744; --ut-heat: #ef8a5e; --ut-water: #6aa8ec; --ut-tpv: #82b882; --ut-upkeep: #a195f2; --ut-other: #9a9486; --ut-nosplit: #5c574d; --ut-night: #8d9cc8; }
+:root[data-theme="dark"] #view-utils .ut-ic.ut-c-power { background: var(--ut-power); color: #221f1a; }
+
+#view-utils .ut-c-power { --c: var(--ut-power); }
+#view-utils .ut-c-heat { --c: var(--ut-heat); }
+#view-utils .ut-c-water { --c: var(--ut-water); }
+#view-utils .ut-c-tpv { --c: var(--ut-tpv); }
+#view-utils .ut-c-upkeep { --c: var(--ut-upkeep); }
+#view-utils .ut-c-other { --c: var(--ut-other); }
+#view-utils .ut-c-nosplit { --c: var(--ut-nosplit); }
+
+#view-utils .ut { display: flex; flex-direction: column; gap: 12px; }
+#view-utils .card { margin: 0; }
+#view-utils .ut-warn { color: var(--critical); font-size: 13px; margin: 0; }
+
+/* верх: стрілки, назва періоду, місяць / рік */
+#view-utils .ut-top { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+#view-utils .ut-pnav { display: flex; align-items: center; gap: 12px; min-width: 0; }
+#view-utils .ut-pnav h2 { margin: 0; min-width: 0; font: 650 21px/1.2 var(--sans); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#view-utils .ut-pnav h2[data-latest] { cursor: pointer; }
+#view-utils .ut-top .seg button { padding: 6px 14px; }
+
+#view-utils .ut-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+@container utils (min-width: 900px) {
+  #view-utils .ut-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+}
+/* сума */
+#view-utils .ut-lbl { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+#view-utils .ut-sum .hero { margin: 4px 0 8px; font-variant-numeric: tabular-nums; }
+#view-utils .ut-cmp { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+#view-utils .ut-pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); font-size: 12.5px; font-weight: 550; color: var(--ink-2); white-space: nowrap; }
+#view-utils .ut-pill.up { color: var(--critical); }
+#view-utils .ut-pill.down { color: var(--good-text); }
+#view-utils .ut-stack { display: flex; height: 10px; border-radius: 5px; overflow: hidden; gap: 2px; margin: 0 0 6px; }
+#view-utils .ut-stack i { display: block; min-width: 3px; background: var(--c); }
+
+/* категорії */
+#view-utils .ut-rows { display: grid; }
+#view-utils .ut-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 12px; align-items: center; padding: 11px 0 10px; }
+#view-utils .ut-row + .ut-row { border-top: 1px solid var(--grid); }
+#view-utils .ut-ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: color-mix(in srgb, var(--c) 15%, var(--surface)); color: var(--c); }
+#view-utils .ut-ic.ut-c-nosplit { color: var(--ink-2); }
+#view-utils .ut-ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#view-utils .ut-rn, #view-utils .ut-ra { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+#view-utils .ut-ra { align-items: flex-end; }
+#view-utils .ut-rn b { font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#view-utils .ut-ra b { font-size: 15px; font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#view-utils .ut-rn small, #view-utils .ut-ra small { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+#view-utils .ut-d.up { color: var(--critical); }
+#view-utils .ut-d.down { color: var(--good-text); }
+#view-utils .ut-rbar { grid-column: 2 / -1; height: 4px; margin-top: 7px; border-radius: 2px; background: var(--grid); overflow: hidden; }
+#view-utils .ut-rbar i { display: block; height: 100%; border-radius: 2px; background: var(--c); }
+#view-utils .ut-notes { margin: 12px 0 0; padding: 10px 0 0 16px; border-top: 1px solid var(--grid); font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+#view-utils .ut-notes li + li { margin-top: 3px; }
+
+/* по місяцях року */
+#view-utils .ut-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+#view-utils .ut-h h2 { margin: 0; }
+#view-utils .ut-meta { font-size: 12px; color: var(--muted); }
+#view-utils .ut-cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; align-items: end; }
+#view-utils .ut-col { display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-width: 0; padding: 4px 1px 2px; border: 0; border-radius: 8px; background: none; color: var(--muted); font: inherit; cursor: pointer; }
+#view-utils .ut-col.is-none { cursor: default; }
+#view-utils .ut-col:hover:not(.is-none) { background: var(--surface-2); }
+#view-utils .ut-col.on { background: var(--surface-2); color: var(--ink); }
+#view-utils .ut-col span { font-size: 11px; text-align: center; overflow: hidden; }
+#view-utils .ut-col.on span { font-weight: 700; }
+#view-utils .ut-cb { height: 150px; display: flex; flex-direction: column; justify-content: flex-end; gap: 1px; margin: 0 auto; width: min(100%, 26px); }
+#view-utils .ut-cb i { display: block; min-height: 1px; background: var(--c); }
+#view-utils .ut-cb i:first-child { border-radius: 4px 4px 0 0; }
+#view-utils .ut-col.is-gap span::after { content: '*'; }
+#view-utils .ut-col.is-none .ut-cb { border-bottom: 2px dotted var(--axis); }
+#view-utils .ut-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; font-size: 12px; color: var(--ink-2); }
+#view-utils .ut-legend span { display: inline-flex; align-items: center; gap: 6px; }
+#view-utils .ut-legend i { width: 9px; height: 9px; border-radius: 3px; background: var(--c); }
+
+/* споживання: світло (день / ніч) і вода по місяцях року; права колонка = «По місяцях» + «Споживання» */
+#view-utils .ut-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+#view-utils .ut-u-day { --u: var(--ut-power); }
+#view-utils .ut-u-night { --u: var(--ut-night); }
+#view-utils .ut-u-water { --u: var(--ut-water); }
+#view-utils .ut-uch + .ut-uch { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--grid); }
+#view-utils .ut-uhd { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 12px; align-items: center; margin-bottom: 8px; }
+#view-utils .ut-uval { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; min-width: 0; }
+#view-utils .ut-uval b { font-size: 15px; font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#view-utils .ut-uval .ut-cmp { margin: 0; justify-content: flex-end; gap: 4px; }
+#view-utils .ut-uval .ut-pill { padding: 2px 8px; font-size: 12px; }
+#view-utils .ut-ucols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; align-items: end; }
+#view-utils .ut-ucol { display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-width: 0; padding: 4px 1px 2px; border: 0; border-radius: 8px; background: none; color: var(--muted); font: inherit; cursor: pointer; }
+#view-utils .ut-ucol.is-none { cursor: default; }
+#view-utils .ut-ucol:hover:not(.is-none) { background: var(--surface-2); }
+#view-utils .ut-ucol.on { background: var(--surface-2); color: var(--ink); }
+#view-utils .ut-ucol em { font-style: normal; font-size: 10.5px; line-height: 1; text-align: center; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; min-height: 11px; }
+#view-utils .ut-ucol.on em { font-weight: 700; color: var(--ink); }
+#view-utils .ut-ucol span { font-size: 11px; text-align: center; overflow: hidden; }
+#view-utils .ut-ucol.on span { font-weight: 700; }
+#view-utils .ut-ub { height: 84px; display: flex; flex-direction: column; justify-content: flex-end; gap: 1px; margin: 0 auto; width: min(100%, 22px); }
+#view-utils .ut-ub i { display: block; min-height: 1px; background: var(--u); }
+#view-utils .ut-ub i:first-child { border-radius: 4px 4px 0 0; }
+#view-utils .ut-ucol.is-none .ut-ub, #view-utils .ut-ucol.is-miss .ut-ub { border-bottom: 2px dotted var(--axis); }
+#view-utils .ut-use .ut-legend i { background: var(--u); }
+/* розрахункові обсяги (YASNO без показань, вода за нормою): смужками, а не суцільно */
+#view-utils .ut-ucol.is-soft .ut-ub i, #view-utils .ut-use .ut-legend i.ut-soft { background: repeating-linear-gradient(135deg, var(--u) 0 3px, color-mix(in srgb, var(--u) 30%, transparent) 3px 6px); }
+#view-utils .ut-lmiss { color: var(--muted); }
+
+/* низ: пояснення і форма світла */
+#view-utils .ut-foot p { margin: 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+#view-utils .ut-foot .link-btn { font-size: 12.5px; padding: 0; margin-left: 4px; }
+#view-utils .ut-msg { margin: 0 0 8px !important; font-size: 13px !important; color: var(--ink-2) !important; }
+#view-utils .ut-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 12px; padding: 12px; background: var(--surface-2); border-radius: 12px; }
+@container utils (min-width: 760px) { #view-utils .ut-form { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+#view-utils .ut-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink-2); min-width: 0; }
+#view-utils .ut-form input { font: inherit; font-size: 15px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--ink); min-width: 0; width: 100%; box-sizing: border-box; }
+#view-utils .ut-fb { grid-column: 1 / -1; display: flex; gap: 8px; }
+
+@container utils (max-width: 420px) {
+  #view-utils .ut-pnav h2 { font-size: 18px; }
+  #view-utils .ut-pnav { gap: 10px; }
+  #view-utils .ut-top .seg button { padding: 6px 11px; }
+  #view-utils .ut-cb { height: 120px; }
+  #view-utils .ut-col span { font-size: 10px; }
+  #view-utils .ut-ucol span { font-size: 10px; }
+  #view-utils .ut-ucol em { font-size: 9px; }
+  #view-utils .ut-ucols { gap: 2px; }
+  #view-utils .ut-ub { height: 72px; }
+  #view-utils .ut-ic { width: 32px; height: 32px; border-radius: 10px; }
+  #view-utils .ut-row { column-gap: 10px; }
+}
+
+/* вузько: місяці-вибирач над сумою, тож тап по місяцю
+   міняє лише те, що нижче пальця */
+@container utils (max-width: 899px) {
+  #view-utils .ut-side { display: contents; }
+  #view-utils .ut-mon { order: -1; }
+  #view-utils .ut-use { order: 1; }
+}
+/* назва місяця довша за «2026 рік»: смуга періоду не переноситься в два рядки, назва скорочується */
+@container utils (max-width: 520px) {
+  #view-utils .ut-top { flex-wrap: nowrap; }
+  #view-utils .ut-pnav { flex: 1 1 auto; }
+  #view-utils .ut-top .seg { flex: none; }
+}

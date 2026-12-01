@@ -1,0 +1,265 @@
+/* Розділ «Світло». Усе під #view-power, розкладка від ширини розділу (container queries).
+   Кольори за змістом: синій = світла немає (головне, що треба бачити), «світло є» = спокійний фон,
+   чистий жовтий лише дрібними акцентами (іконка, лінія заряду). У темній темі жовтий ніколи не змішується
+   з теплим фоном LIFE: напівпрозорий жовтий на #1e1c18 дає брудно-коричневий. */
+#view-power {
+  container: power / inline-size;
+  --hue: var(--pw-on);
+  --pw-on: #d99a00;
+  --pw-line: #b07d00;
+  --pw-base: color-mix(in srgb, #ffd23f 20%, var(--surface));
+  --pw-tile: var(--surface-2);
+  --pw-pass: color-mix(in srgb, #f2b705 42%, var(--surface));
+  --pw-off: #353b8c;
+  --pw-plan: color-mix(in srgb, var(--pw-off) 55%, transparent);
+  --pw-up: #b5452f;
+  --pw-down: #2e8a57;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) #view-power {
+    --pw-on: #f6c744; --pw-line: #f6c744; --pw-base: color-mix(in srgb, #9aa0b4 8%, var(--surface-2));
+    --pw-tile: var(--surface-2); --pw-pass: color-mix(in srgb, var(--ink) 22%, var(--surface));
+    --pw-off: #858cf0; --pw-up: #e9846d; --pw-down: #5cc48a;
+  }
+}
+:root[data-theme="dark"] #view-power {
+  --pw-on: #f6c744; --pw-line: #f6c744; --pw-base: color-mix(in srgb, #9aa0b4 8%, var(--surface-2));
+  --pw-tile: var(--surface-2); --pw-pass: color-mix(in srgb, var(--ink) 22%, var(--surface));
+  --pw-off: #858cf0; --pw-up: #e9846d; --pw-down: #5cc48a;
+}
+
+#view-power .pw { display: flex; flex-direction: column; gap: 12px; }
+#view-power .card { margin: 0; }
+#view-power .pw-warn { margin: 0; font-size: 13px; color: var(--ink-2); }
+#view-power .pw-foot { margin: 2px 2px 8px; font-size: 12px; line-height: 1.45; color: var(--muted); }
+#view-power .pw-foot a { color: inherit; }
+#view-power .pw-note { margin: 10px 0 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
+#view-power .pw-k { display: block; font-size: 12.5px; color: var(--muted); }
+#view-power .pw-sub { display: block; font-size: 12.5px; line-height: 1.4; color: var(--ink-2); margin: 2px 0 0; font-variant-numeric: tabular-nums; }
+#view-power b { font-weight: 650; font-variant-numeric: tabular-nums; }
+
+/* перемикач дня: стрілки завжди на місці, «До сьогодні» ховається, а не зникає */
+#view-power .pw-bar { display: flex; align-items: center; gap: 12px; min-width: 0; }
+#view-power .pw-plabel { flex: 1 1 auto; min-width: 0; font-weight: 650; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#view-power .pw-today { flex: none; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+#view-power .pw-lshort { display: none; }
+#view-power .pw-today:hover { background: var(--surface-2); }
+#view-power .pw-today.is-off { visibility: hidden; }
+
+/* головне число дня і що зараз */
+#view-power .pw-day { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+#view-power .pw-dnum { flex: 1 1 260px; min-width: 0; }
+#view-power .pw-big { display: block; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; margin: 2px 0 4px; color: var(--pw-off); }
+#view-power .pw-big.zero { color: var(--ink); }
+#view-power .pw-q { color: var(--muted); }
+#view-power .pw-dnow { flex: 1 1 320px; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--pw-base); }
+#view-power .pw-dnow.is-off { background: color-mix(in srgb, var(--pw-off) 12%, var(--surface)); }
+#view-power .pw-now-ic { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--surface); color: var(--pw-on); }
+#view-power .pw-dnow.is-off .pw-now-ic { color: var(--pw-off); }
+#view-power .pw-now-ic svg { width: 24px; height: 24px; }
+#view-power .pw-now-main { flex: 1; min-width: 0; }
+#view-power .pw-now-state { display: block; font-size: 15px; font-weight: 600; }
+#view-power .pw-now-state b { font-size: 22px; letter-spacing: -0.01em; margin-left: 6px; }
+#view-power .pw-dnow.is-off .pw-now-state b { color: var(--pw-off); }
+
+/* смуга доби */
+#view-power .pw-band { display: grid; gap: 3px; min-width: 0; }
+#view-power .pw-track { position: relative; display: block; height: 18px; border-radius: 5px; background: var(--pw-base); overflow: hidden; }
+#view-power .pw-band.tall .pw-track { height: 40px; border-radius: 8px; }
+#view-power .pw-track > i { position: absolute; top: 0; bottom: 0; }
+#view-power .pw-off { background: var(--pw-off); min-width: 2px; }
+#view-power .pw-off.gap { background: color-mix(in srgb, var(--pw-off) 45%, var(--surface)); }
+#view-power .pw-off.now { animation: pw-pulse 2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { #view-power .pw-off.now { animation: none; } }
+@keyframes pw-pulse { 50% { opacity: .6; } }
+#view-power .pw-future { background: var(--surface-2); background-image: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--axis) 45%, transparent) 5px 6px); }
+#view-power .pw-plan { position: relative; display: block; height: 4px; }
+#view-power .pw-band.tall .pw-plan { height: 6px; }
+#view-power .pw-plan > i { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: repeating-linear-gradient(135deg, var(--pw-plan) 0 3px, transparent 3px 5px); }
+#view-power .pw-hours { position: relative; height: 15px; margin-bottom: 2px; }
+#view-power .pw-hours.flat { margin: 4px 0 0; }
+#view-power .pw-hours em { position: absolute; transform: translateX(-50%); font-style: normal; font-size: 11px; color: var(--muted); }
+#view-power .pw-hours em:first-child { transform: none; }
+#view-power .pw-hours em:last-child { transform: translateX(-100%); }
+#view-power .pw-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: 12px; font-size: 12px; color: var(--ink-2); }
+#view-power .pw-legend span { display: inline-flex; align-items: center; gap: 6px; }
+#view-power .pw-sw { width: 14px; height: 10px; border-radius: 3px; display: inline-block; }
+#view-power .pw-sw.on { background: var(--pw-base); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent); }
+#view-power .pw-sw.off { background: var(--pw-off); }
+#view-power .pw-sw.plan { background: repeating-linear-gradient(135deg, var(--pw-plan) 0 2px, transparent 2px 4px); box-shadow: inset 0 0 0 1px var(--pw-plan); }
+
+/* доба */
+#view-power .pw-dlist { list-style: none; margin: 4px 0 0; padding: 0; }
+#view-power .pw-dlist li { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+#view-power .pw-dlist li.now b { color: var(--pw-off); }
+#view-power .pw-dlist em { font-style: normal; font-size: 12px; color: var(--muted); margin-left: 8px; }
+#view-power .pw-chart .pw-dlist { margin-top: 12px; padding-top: 6px; border-top: 1px solid var(--border); }
+#view-power .pw-none { margin-top: 12px; }
+
+/* Bluetti */
+#view-power .pw-brow { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 4px 0 12px; }
+#view-power .pw-mid { display: block; font-size: 22px; margin-top: 2px; }
+#view-power .pw-soc { display: block; width: 100%; height: 110px; border-radius: 8px; background: var(--pw-tile); }
+#view-power .pw-shade { fill: color-mix(in srgb, var(--pw-off) 22%, transparent); }
+#view-power .pw-grid50 { stroke: var(--border); stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+#view-power .pw-socline { fill: none; stroke: var(--pw-line); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+#view-power .pw-elist { list-style: none; margin: 8px 0 0; padding: 0; }
+#view-power .pw-elist li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--border); font-size: 13.5px; }
+#view-power .pw-elist em { font-style: normal; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* телефон */
+@container power (max-width: 520px) {
+  #view-power .pw-bar { gap: 8px; }
+  #view-power .pw-plabel { font-size: 14.5px; }
+  #view-power .pw-lfull { display: none; }
+  #view-power .pw-lshort { display: inline; }
+  #view-power .pw-today { padding: 6px 9px; font-size: 12.5px; }
+  #view-power .pw-big { font-size: 32px; }
+  #view-power .pw-dnow { padding: 10px 12px; gap: 10px; }
+  #view-power .pw-now-ic { width: 36px; height: 36px; }
+  #view-power .pw-now-ic svg { width: 20px; height: 20px; }
+  #view-power .pw-now-state b { font-size: 19px; }
+}
+
+/* станція за день */
+#view-power .pw-h2sub { font-weight: 500; color: var(--muted); margin-left: 4px; }
+#view-power .pw-bstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
+#view-power .pw-bs { background: var(--pw-tile); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+#view-power .pw-bs > b { display: block; font-size: 20px; letter-spacing: -0.01em; margin: 2px 0 1px; font-variant-numeric: tabular-nums; }
+#view-power .pw-bs > .pw-sub { display: block; font-size: 12px; }
+#view-power .pw-axis { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 11px; color: var(--muted); }
+#view-power .pw-socttl { display: block; margin: 14px 0 6px; }
+@container power (max-width: 520px) {
+  #view-power .pw-bs > b { font-size: 17px; }
+  #view-power .pw-bstats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #view-power .pw-bs:last-child { grid-column: 1 / -1; }
+}
+
+/* графік відключень на сьогодні й завтра */
+#view-power .pw-slead { margin: 2px 0 14px; font-size: 17px; font-weight: 650; line-height: 1.35; color: var(--ink); }
+#view-power .pw-slead.off { color: var(--pw-off); }
+#view-power .pw-in { display: inline-block; font-size: 13px; font-weight: 600; color: var(--ink-2); background: var(--surface-2); padding: 1px 8px; border-radius: 999px; vertical-align: 2px; margin-left: 4px; white-space: nowrap; }
+#view-power .pw-stotp { margin: 0 0 12px; }
+#view-power .pw-srow { padding: 12px 0 4px; border-top: 1px solid var(--border); }
+#view-power .pw-srow:first-of-type { border-top: 0; padding-top: 0; }
+#view-power .pw-sname { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 8px; font-weight: 650; font-size: 14.5px; }
+#view-power .pw-sname > span:first-child { font-weight: 500; color: var(--ink-2); }
+#view-power .pw-stot { margin-left: auto; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+#view-power .pw-sbar { position: relative; height: 44px; }
+#view-power .pw-sin { position: absolute; inset: 0; }
+#view-power .pw-sin > i { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; clip-path: inset(0 1.5px round 8px); }
+#view-power .pw-sin > i em { font-style: normal; font-size: 11.5px; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; padding: 0 4px; }
+#view-power .pw-pon { background: var(--pw-base); color: var(--ink); }
+#view-power .pw-pof { background: var(--pw-off); color: #fff; }
+#view-power .pw-sin > i.past { opacity: .4; }
+#view-power .pw-nowmark { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--ink); border-radius: 2px; z-index: 2; }
+#view-power .pw-nowmark em { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 11px; font-weight: 700; color: var(--ink); background: var(--surface); padding: 0 3px; border-radius: 4px; }
+#view-power .pw-srow .pw-sbar { margin-top: 18px; }
+#view-power .pw-shours { margin-top: 3px; }
+#view-power .pw-schips { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 16px; margin: 10px 0 6px; }
+#view-power .pw-schips .pw-k { margin-bottom: 4px; }
+#view-power .pw-schip { display: inline-block; margin: 0 6px 6px 0; padding: 3px 9px; border-radius: 999px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#view-power .pw-schip.on { background: var(--pw-base); color: var(--ink); }
+#view-power .pw-schip.off { background: color-mix(in srgb, var(--pw-off) 14%, var(--surface)); color: var(--pw-off); }
+#view-power .pw-schip.past { opacity: .45; text-decoration: line-through; }
+#view-power .pw-schip.now { background: var(--ink); color: var(--surface); }
+@container power (max-width: 480px) { #view-power .pw-schips { grid-template-columns: minmax(0, 1fr); } #view-power .pw-stot { margin-left: 0; flex-basis: 100%; } }
+
+/* підказка на графіку заряду */
+#view-power .pw-hint { font-size: 11.5px; color: var(--muted); margin-left: 6px; }
+@media (hover: none) { #view-power .pw-hint { display: none; } }
+#view-power .pw-socwrap { position: relative; touch-action: pan-y; cursor: crosshair; }
+#view-power .pw-socx { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--ink-2); pointer-events: none; }
+#view-power .pw-socdot { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--pw-line); box-shadow: 0 0 0 2px var(--surface); pointer-events: none; }
+#view-power .pw-soctip { position: absolute; bottom: calc(100% + 6px); transform: translateX(-12px); min-width: 150px; padding: 8px 10px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 6px 20px rgba(0,0,0,.14); font-size: 12.5px; pointer-events: none; z-index: 5; }
+#view-power .pw-soctip.flip { transform: translateX(calc(-100% + 12px)); }
+#view-power .pw-tt { font-weight: 700; font-variant-numeric: tabular-nums; }
+#view-power .pw-tl { margin: 2px 0 6px; color: var(--ink-2); }
+#view-power .pw-tl.off { color: var(--pw-off); font-weight: 600; }
+#view-power .pw-tg { display: grid; grid-template-columns: auto auto; gap: 2px 14px; }
+#view-power .pw-tg span { color: var(--muted); white-space: nowrap; }
+#view-power .pw-tg b { white-space: nowrap; }
+#view-power .pw-tg b { text-align: right; }
+@container power (max-width: 620px) { #view-power .pw-sin > i em { display: none; } }
+
+/* хмара Bluetti мовчить */
+#view-power .pw-cloud { margin: 2px 0 12px; padding: 10px 12px; border-radius: 10px; font-size: 13.5px; line-height: 1.45; color: var(--ink); background: color-mix(in srgb, var(--pw-up) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--pw-up) 28%, transparent); }
+
+/* час усередині смуг, сітка годин */
+#view-power .pw-nowmark.r em { left: auto; right: -2px; transform: none; }
+#view-power .pw-nowmark.l em { left: -2px; transform: none; }
+/* сітка 6, 12, 18 год поверх смуги: час читається й без підписів */
+#view-power .pw-track::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: linear-gradient(90deg, transparent calc(25% - .5px), var(--pw-gl) calc(25% - .5px) calc(25% + .5px), transparent calc(25% + .5px) calc(50% - .5px), var(--pw-gl) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px) calc(75% - .5px), var(--pw-gl) calc(75% - .5px) calc(75% + .5px), transparent calc(75% + .5px)); }
+#view-power { --pw-gl: color-mix(in srgb, var(--ink) 14%, transparent); }
+#view-power .pw-band.row .pw-track { height: 30px; border-radius: 7px; }
+#view-power .pw-band.mini .pw-track { height: 18px; border-radius: 5px; }
+#view-power .pw-band.mini .pw-plan { height: 3px; }
+#view-power .pw-band .pw-off { clip-path: inset(0 1px round 5px); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#view-power .pw-off em { position: relative; z-index: 2; font-style: normal; font-size: 11.5px; font-weight: 650; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; padding: 0 3px; }
+#view-power .pw-off em.l10 { font-size: 10.5px; }
+#view-power .pw-off em.l05 .pw-e2 { display: none; }
+#view-power .pw-band.mini .pw-off em { font-size: 10px; font-weight: 600; }
+#view-power .pw-band.mini .pw-off { clip-path: inset(0 1px round 4px); }
+#view-power .pw-band.tall .pw-off em { font-size: 13px; }
+@container power (max-width: 520px) { #view-power .pw-bs:last-child { grid-column: 1 / -1; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #view-power .pw-off em { color: #14152b; } }
+:root[data-theme="dark"] #view-power .pw-off em { color: #14152b; }
+@container power (max-width: 620px) {
+  #view-power .pw-off em.l20 .pw-e2 { display: none; }
+  #view-power .pw-off :is(em.l10, em.l05) { display: none; }
+  #view-power .pw-off em { font-size: 10.5px; }
+}
+
+/* перемикач День / Тиждень / Місяць / Рік і зведення за період */
+#view-power .pw-bar { flex-wrap: wrap; }
+#view-power .pw-seg { flex: none; margin-left: auto; }
+#view-power .pw-seg button { padding: 6px 12px; }
+#view-power .pw-plabel .pw-h2sub { font-size: 13px; }
+#view-power .pw-phead .pw-dnum { flex: 1 1 240px; }
+#view-power .pw-ptiles { flex: 2 1 420px; margin: 0; }
+#view-power .pw-cmp { white-space: nowrap; }
+#view-power .pw-cmp.down { color: var(--pw-down); }
+#view-power .pw-cmp.up { color: var(--pw-up); }
+
+/* тиждень: рядок = день, смуга доби, скільки без світла */
+#view-power .pw-wgrid, #view-power .pw-wrow { display: grid; grid-template-columns: 54px minmax(0, 1fr) 96px; gap: 12px; align-items: center; }
+#view-power .pw-wgrid .pw-hours { margin-bottom: 0; }
+#view-power .pw-wrow { width: 100%; padding: 5px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 8px; }
+#view-power .pw-wrow:hover:not(:disabled) .pw-wl b { text-decoration: underline; }
+#view-power .pw-wrow:disabled { cursor: default; }
+#view-power .pw-wl { font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+#view-power .pw-wl b { color: var(--ink); font-size: 14px; margin-left: 2px; }
+#view-power .pw-wrow.is-t .pw-wl b { color: var(--pw-off); }
+#view-power .pw-wv { font-size: 13.5px; font-weight: 650; text-align: right; color: var(--pw-off); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#view-power .pw-wv.zero { color: var(--muted); font-weight: 500; font-size: 12.5px; }
+
+/* місяць і рік: стовпчики */
+#view-power .pw-cols { position: relative; display: flex; align-items: stretch; gap: 3px; height: 190px; margin-top: 8px; padding-top: 18px; }
+#view-power .pw-cols.year { gap: 8px; }
+#view-power .pw-ctop { position: absolute; top: 0; left: 0; font-size: 11px; color: var(--muted); }
+#view-power .pw-cols::before { content: ''; position: absolute; left: 0; right: 0; top: 18px; border-top: 1px dashed var(--border); pointer-events: none; }
+#view-power .pw-cavg { position: absolute; left: 0; right: 0; height: 0; border-top: 1.5px dashed var(--ink-2); z-index: 2; pointer-events: none; }
+#view-power .pw-cavg em { position: absolute; right: 0; bottom: 2px; font-style: normal; font-size: 11px; font-weight: 600; color: var(--ink-2); background: var(--surface); padding: 0 4px; border-radius: 4px; }
+#view-power .pw-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+#view-power .pw-col:disabled { cursor: default; }
+#view-power .pw-cbar { position: relative; flex: 1; display: block; border-radius: 5px; background: var(--pw-base); overflow: hidden; }
+#view-power .pw-col:disabled .pw-cbar { background: var(--surface-2); }
+#view-power .pw-cbar > i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--pw-off); border-radius: 5px 5px 0 0; min-height: 2px; }
+#view-power .pw-cbar > i.gap { background: color-mix(in srgb, var(--pw-off) 55%, var(--surface)); }
+#view-power .pw-col:hover:not(:disabled) .pw-cbar > i { filter: brightness(1.15); }
+#view-power .pw-col em { height: 16px; font-style: normal; font-size: 11px; line-height: 16px; text-align: center; color: var(--muted); font-variant-numeric: tabular-nums; }
+#view-power .pw-col.is-t em { color: var(--ink); font-weight: 700; }
+#view-power .pw-cols.year .pw-col em { font-size: 12px; }
+
+@container power (max-width: 620px) {
+  #view-power .pw-seg { order: -1; margin-left: 0; width: 100%; display: flex; }
+  #view-power .pw-seg button { flex: 1; padding: 7px 6px; }
+  #view-power .pw-ptiles { flex-basis: 100%; }
+  #view-power .pw-wgrid, #view-power .pw-wrow { grid-template-columns: 40px minmax(0, 1fr) 74px; gap: 8px; }
+  #view-power .pw-wv { font-size: 12.5px; }
+  #view-power .pw-cols { gap: 2px; height: 160px; }
+  #view-power .pw-cols.year { gap: 4px; }
+  #view-power .pw-cols.month .pw-col:not(.k):not(.is-t) em { visibility: hidden; }
+  #view-power .pw-cols.year .pw-col em { font-size: 10.5px; }
+}

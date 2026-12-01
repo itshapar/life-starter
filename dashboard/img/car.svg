@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Машина">
+  <defs>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8aa6c4"/><stop offset="1" stop-color="#5d7a99"/></linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe9f3"/><stop offset="1" stop-color="#b7c8da"/></linearGradient>
+  </defs>
+  <ellipse cx="320" cy="282" rx="250" ry="14" fill="#000" opacity=".12"/>
+  <path d="M92 250c-14 0-22-10-20-24l6-34c3-16 14-26 30-29l70-12 58-52c12-11 27-17 43-17h122c18 0 34 7 46 20l46 50 62 12c17 3 30 16 32 33l3 30c2 13-8 23-21 23z" fill="url(#b)"/>
+  <path d="M206 154l46-40c8-7 18-11 29-11h48v51z" fill="url(#g)"/>
+  <path d="M345 103h50c13 0 25 6 33 15l32 36H345z" fill="url(#g)"/>
+  <path d="M78 214h470" stroke="#4b6580" stroke-width="3" opacity=".5"/>
+  <rect x="300" y="170" width="26" height="5" rx="2.5" fill="#46607b"/>
+  <rect x="420" y="170" width="26" height="5" rx="2.5" fill="#46607b"/>
+  <path d="M528 178h28c6 0 10 5 9 11l-1 6h-30z" fill="#f4d58d"/>
+  <path d="M86 180h-8c-4 0-7 4-6 8l1 8h18z" fill="#e58b7a"/>
+  <g fill="#2f3b48"><circle cx="186" cy="252" r="44"/><circle cx="462" cy="252" r="44"/></g>
+  <g fill="#c9d3dd"><circle cx="186" cy="252" r="22"/><circle cx="462" cy="252" r="22"/></g>
+  <g fill="#7d8b99"><circle cx="186" cy="252" r="8"/><circle cx="462" cy="252" r="8"/></g>
+</svg>

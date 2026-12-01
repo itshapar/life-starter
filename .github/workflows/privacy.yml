@@ -1,0 +1,33 @@
+# Захист від витоку на GitHub: на кожен push і pull request уся історія
+# перевіряється на приватні маркери (секрет репозиторію PRIVATE_MARKERS) і секрети (gitleaks).
+# Журнал Actions публічного репо бачать усі, тому він каже лише, що знахідки є: без тексту, шляхів,
+# номерів об'єктів і маркерів. Подробиці дає той самий сторож локально: python3 -I -B tools/check_private.py --history
+name: privacy
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0, закріплено за комітом
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Приватні маркери і загальні правила
+        env:
+          PRIVATE_MARKERS: ${{ secrets.PRIVATE_MARKERS }}
+        run: python3 -I -B tools/check_private.py --history
+      - name: Секрети (gitleaks)
+        env:
+          GITLEAKS_VERSION: 8.30.1
+          # sha256 архіву закріплено тут, а не береться з того самого релізу: підмінений реліз не пройде.
+          # Нова версія: впиши і версію, і її sha256 (gitleaks_<версія>_checksums.txt, рядок linux_x64).
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          file="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o "$file" "$base/$file"
+          echo "${GITLEAKS_SHA256}  $file" | sha256sum -c -
+          tar -xzf "$file" gitleaks
+          ./gitleaks git --redact --no-banner -c .gitleaks.toml

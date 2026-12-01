@@ -1,0 +1,150 @@
+/* Вкладка «Вага» в «Здоров'ї». Усе під #view-weight (крім підказки .wt-tip у body), розкладка від ширини розділу. */
+#view-weight {
+  container: weight / inline-size;
+  --wt-c: var(--c-health);
+  --wt-warn-text: #9a6a00;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #view-weight { --wt-warn-text: var(--warn); } }
+:root[data-theme="dark"] #view-weight { --wt-warn-text: var(--warn); }
+
+#view-weight .wt-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@container weight (min-width: 760px) {
+  #view-weight .wt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #view-weight .wt-full { grid-column: 1 / -1; }
+}
+#view-weight .card { min-width: 0; }
+#view-weight .wt-warn { margin: 0 0 10px; font-size: 13px; color: var(--ink-2); }
+#view-weight .wt-foot { margin: 12px 2px 8px; font-size: 12px; line-height: 1.45; color: var(--muted); }
+#view-weight .wt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+#view-weight .wt-head h2 { margin: 0; }
+#view-weight .wt-count { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+#view-weight .wt-sub { margin: 6px 0 10px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+#view-weight .wt-sub b { font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; }
+#view-weight .wt-note { margin: 10px 0 0; padding: 8px 10px; border-radius: 10px; font-size: 13px; line-height: 1.4; background: var(--surface-2); color: var(--ink-2); }
+#view-weight .wt-note b { color: var(--ink); font-weight: 650; }
+#view-weight .wt-m { display: flex; gap: 6px; align-items: flex-start; margin: 12px 0 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
+#view-weight .wt-i { width: 14px; height: 14px; margin-top: 1px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+#view-weight .m { color: var(--muted); }
+#view-weight .good { color: var(--good-text); }
+#view-weight .warn { color: var(--wt-warn-text); }
+#view-weight .bad { color: var(--critical); }
+#view-weight .lbl { font-size: 11px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+#view-weight h3 { margin: 14px 0 4px; font-size: 12px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+#view-weight .wt-seg { margin: 0; }
+#view-weight .wt-seg button { padding: 4px 10px; font-size: 12.5px; }
+
+/* ---------- зараз ---------- */
+#view-weight .wt-big { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 8px 0 2px; }
+#view-weight .wt-big > b { font-size: 40px; font-weight: 650; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+#view-weight .wt-big > b small { font-size: 18px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+#view-weight .wt-big > span { font-size: 13.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+#view-weight .wt-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+@container weight (min-width: 520px) { #view-weight .wt-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container weight (min-width: 980px) { #view-weight .wt-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+#view-weight .wt-tile { display: flex; flex-direction: column; gap: 2px; padding: 10px; border-radius: 12px; background: var(--surface-2); min-width: 0; }
+#view-weight .wt-tile b { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.15; color: var(--ink); }
+#view-weight .wt-tile b small { font-size: 12px; font-weight: 600; color: var(--muted); }
+#view-weight .wt-tile > small { font-size: 12px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+
+/* ---------- графік ---------- */
+#view-weight .wt-chart { display: block; width: 100%; height: auto; margin-top: 8px; overflow: visible; }
+#view-weight .wt-chart .g { stroke: var(--grid); stroke-width: 1; }
+#view-weight .wt-chart .ax { fill: var(--muted); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+#view-weight .wt-chart .band { fill: color-mix(in srgb, var(--good) 12%, transparent); stroke: color-mix(in srgb, var(--good) 45%, transparent); stroke-dasharray: 4 3; }
+#view-weight .wt-chart .fut { fill: color-mix(in srgb, var(--ink) 3%, transparent); }
+#view-weight .wt-chart .fut-l { fill: var(--muted); }
+#view-weight .wt-chart .goal { stroke: var(--good); stroke-width: 1.5; stroke-dasharray: 4 3; }
+#view-weight .wt-chart .tr { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+#view-weight .wt-chart .pt { fill: var(--wt-c); stroke: var(--surface); stroke-width: 1.5; }
+#view-weight .hit { fill: transparent; cursor: default; }
+#view-weight .wt-chart .hit:hover { fill: color-mix(in srgb, var(--ink) 5%, transparent); }
+#view-weight .wt-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 0; font-size: 12.5px; color: var(--ink-2); }
+#view-weight .wt-legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+#view-weight .wt-legend i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+#view-weight .wt-legend i.dot { border-radius: 50%; background: var(--wt-c); }
+#view-weight .wt-legend i.ln { height: 2px; border-radius: 1px; background: var(--ink); width: 14px; }
+#view-weight .wt-legend i.ln.dash { background: repeating-linear-gradient(90deg, var(--good) 0 4px, transparent 4px 7px); }
+#view-weight .wt-legend i.bandi { background: color-mix(in srgb, var(--good) 14%, transparent); border: 1px dashed color-mix(in srgb, var(--good) 50%, transparent); }
+
+/* ---------- склад тіла й норма ---------- */
+#view-weight .wt-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+#view-weight .wt-split > div { display: flex; flex-direction: column; gap: 2px; padding: 10px; border-radius: 12px; background: var(--surface-2); min-width: 0; }
+#view-weight .wt-split b { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.15; }
+#view-weight .wt-split small { font-size: 12px; font-variant-numeric: tabular-nums; }
+#view-weight .wt-spark { display: block; width: 100%; height: auto; overflow: visible; }
+#view-weight .wt-spark polyline { fill: none; stroke: var(--wt-c); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+#view-weight .wt-spark circle { fill: var(--wt-c); }
+
+/* ---------- тижні ---------- */
+#view-weight .wt-tbl-wrap { overflow-x: auto; margin: 6px -4px 0; }
+#view-weight .wt-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+#view-weight .wt-tbl th { text-align: left; font-size: 11px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 6px 4px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+#view-weight .wt-tbl td { padding: 8px 4px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+#view-weight .wt-tbl tr:last-child td { border-bottom: 0; }
+#view-weight .wt-tbl th:not(:first-child), #view-weight .wt-tbl td:not(:first-child) { text-align: right; padding-left: 12px; }
+#view-weight .wt-tbl td b { font-weight: 650; }
+#view-weight .wt-tbl .m { font-size: 12px; }
+@container weight (max-width: 520px) {
+  #view-weight .wt-tbl th:nth-child(6), #view-weight .wt-tbl td:nth-child(6), #view-weight .wt-tbl th:nth-child(4), #view-weight .wt-tbl td:nth-child(4) { display: none; }
+}
+
+.wt-tip { position: fixed; z-index: 60; pointer-events: none; max-width: 260px; padding: 8px 10px; border-radius: 10px; background: var(--ink); color: var(--surface); font-size: 12.5px; line-height: 1.4; box-shadow: var(--shadow); font-variant-numeric: tabular-nums; }
+.wt-tip b { font-weight: 650; }
+.wt-tip .m { opacity: .7; }
+
+/* ---------- іконка в заголовку ---------- */
+#view-weight .wt-h2 { display: flex; align-items: center; gap: 9px; }
+#view-weight .wt-hi { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; flex: none; color: var(--wt-c); background: color-mix(in srgb, var(--wt-c) 13%, var(--surface)); }
+#view-weight .wt-hi svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- плашка «що це означає»: смуга й значок суцільним кольором стану, фон нейтральний ---------- */
+#view-weight .wt-st { --st: var(--muted); display: flex; gap: 10px; align-items: flex-start; margin: 12px 0 0; padding: 9px 12px 9px 10px; border-radius: 10px; background: var(--surface-2); box-shadow: inset 3px 0 0 var(--st); }
+#view-weight .wt-st.good { --st: var(--good); }
+#view-weight .wt-st.warn { --st: var(--warn); }
+#view-weight .wt-st.bad { --st: var(--critical); }
+#view-weight .wt-st-i { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-top: 0; border-radius: 50%; flex: none; background: var(--st); color: #fff; }
+#view-weight .wt-st.warn .wt-st-i { color: #2b2100; }
+#view-weight .wt-st-i svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+#view-weight .wt-st p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+#view-weight .wt-st b { font-weight: 650; color: var(--ink); }
+
+/* ---------- велике число картки ---------- */
+#view-weight .wt-num { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 8px 0 4px; }
+#view-weight .wt-num > b { font-size: 30px; font-weight: 650; line-height: 1.1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+#view-weight .wt-num > b small { font-size: 14px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+#view-weight .wt-num > span { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* ---------- шкала із зонами (темп, вісцеральний жир) ---------- */
+#view-weight .wt-sc { margin: 10px 0 0; font-variant-numeric: tabular-nums; }
+#view-weight .wt-sc-row, #view-weight .wt-sc-ticks { position: relative; height: 18px; }
+#view-weight .wt-sc-row.bot { margin-top: 4px; }
+#view-weight .wt-sc-m, #view-weight .wt-sc-ticks span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+#view-weight .wt-sc-m.l, #view-weight .wt-sc-ticks .l { transform: translateX(-4px); }
+#view-weight .wt-sc-m.r, #view-weight .wt-sc-ticks .r { transform: translateX(calc(-100% + 4px)); }
+#view-weight .wt-sc-m { font-size: 12.5px; font-weight: 650; color: var(--ink); }
+#view-weight .wt-sc-m.prev { font-weight: 500; color: var(--muted); font-size: 12px; }
+#view-weight .wt-sc-ticks { margin-top: 4px; }
+#view-weight .wt-sc-ticks span { font-size: 11px; color: var(--muted); }
+#view-weight .wt-sc-bar { position: relative; height: 10px; margin-top: 4px; }
+#view-weight .wt-sc-bar i { position: absolute; top: 0; bottom: 0; }
+#view-weight .wt-sc-bar i:first-child { border-radius: 5px 0 0 5px; }
+#view-weight .wt-sc-bar i:nth-last-child(1 of i) { border-radius: 0 5px 5px 0; }
+#view-weight .wt-sc-bar i.good { background: var(--good); }
+#view-weight .wt-sc-bar i.warn { background: var(--warn); }
+#view-weight .wt-sc-bar i.bad { background: var(--critical); }
+#view-weight .wt-sc-bar s { position: absolute; text-decoration: none; transform: translateX(-50%); }
+#view-weight .wt-sc-bar s.now { top: -5px; bottom: -5px; width: 4px; border-radius: 2px; background: var(--ink); box-shadow: 0 0 0 2px var(--surface); }
+#view-weight .wt-sc-bar s.prev { top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink-2); box-sizing: border-box; }
+#view-weight .wt-sc-ends { display: flex; justify-content: space-between; gap: 8px; margin-top: 2px; font-size: 11px; color: var(--muted); }
+#view-weight .wt-vis { margin-top: 4px; padding-bottom: 4px; }
+#view-weight .wt-vis + .wt-tiles, #view-weight .wt-vis + .wt-st + .wt-tiles { margin-top: 16px; }
+
+/* ---------- прогрес до цілі ---------- */
+#view-weight .wt-prog { margin-top: 12px; }
+#view-weight .wt-prog-bar { position: relative; height: 12px; border-radius: 6px; background: var(--surface-2); }
+#view-weight .wt-prog-bar .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--wt-c); }
+#view-weight .wt-prog-bar .plan { position: absolute; top: -4px; bottom: -4px; border-radius: 4px; border: 1.5px dashed var(--good); background: color-mix(in srgb, var(--good) 14%, transparent); box-sizing: border-box; }
+#view-weight .wt-prog-bar s { position: absolute; top: -5px; bottom: -5px; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--ink); box-shadow: 0 0 0 2px var(--surface); }
+#view-weight .wt-prog-lab { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+#view-weight .wt-prog-lab b { font-weight: 650; color: var(--ink); }
+#view-weight .wt-legend i.fillk { background: var(--wt-c); }

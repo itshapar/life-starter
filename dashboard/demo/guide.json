@@ -1,0 +1,43 @@
+{
+ "schema": true,
+ "selfcheck": true,
+ "settings": {
+  "name": true,
+  "email": true,
+  "checkins": true,
+  "timezone": "Europe/Kyiv"
+ },
+ "targets": {
+  "food": true,
+  "sleep": true,
+  "body": false
+ },
+ "bot": {
+  "functions_url": true,
+  "messages_in": 46,
+  "last_in": "2026-12-01T07:12:00Z"
+ },
+ "watch": {
+  "key": true,
+  "ok_7d": 131,
+  "last_ok": "2026-12-01T06:40:00Z"
+ },
+ "login": {
+  "owner_uid": true,
+  "owner_factor": false,
+  "mfa_required": true,
+  "locked": false
+ },
+ "demo": true,
+ "hosting": "адреса на Vercel",
+ "own": {
+  "meals": 23,
+  "checkins": 9,
+  "notes": 6,
+  "diary": 2,
+  "weight": 4
+ },
+ "marks": {
+  "privacy": "2026-11-26"
+ }
+}

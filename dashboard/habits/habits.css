@@ -1,0 +1,171 @@
+/* Розділ «Звички». Усе під #view-habits (крім підказки .hab-tip у body), розкладка від ширини розділу (container queries). */
+#view-habits { container: habits / inline-size; }
+#view-habits .hab-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@container habits (min-width: 760px) {
+  #view-habits .hab-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  #view-habits .hab-full { grid-column: 1 / -1; }
+}
+#view-habits .hab-warn { margin: 0 0 10px; font-size: 13px; color: var(--ink-2); }
+#view-habits .hab-foot { margin: 12px 2px 8px; font-size: 12px; line-height: 1.45; color: var(--muted); }
+#view-habits .hab-head { gap: 6px; margin-bottom: 4px; }
+#view-habits .hab-head h2 { margin: 0; }
+#view-habits .hab-sub { margin: 4px 0 10px; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+#view-habits .hab-sub b { font-weight: 650; font-variant-numeric: tabular-nums; color: var(--ink); }
+#view-habits .hab-sub .up { color: var(--good-text); }
+#view-habits .hab-sub .down { color: var(--critical); }
+#view-habits .hab-seg { margin: 0; }
+#view-habits .hab-seg button { padding: 4px 10px; font-size: 12.5px; }
+#view-habits .hab-i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ---------- день ---------- */
+/* стрілки парою справа, дата й «До сьогодні» ліворуч від них: стрілки не їдуть, коли гортаєш */
+#view-habits .hab-nav { display: flex; align-items: center; gap: 8px; margin-left: auto; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+#view-habits .hab-nav > span:not(.navpair) { white-space: nowrap; min-width: 108px; text-align: right; }
+/* «До сьогодні» сьогодні не зникає, а ховається: ширина не міняється, рядок не переноситься */
+#view-habits .hab-nav .hab-back.is-off { visibility: hidden; }
+#view-habits .hab-nav .hab-back { border: 0; background: var(--surface-2); height: 28px; border-radius: 8px; cursor: pointer; padding: 0 10px; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--accent); }
+#view-habits .hab-sum { display: flex; align-items: center; gap: 16px; margin: 10px 0 12px; }
+#view-habits .hab-ring { position: relative; width: 84px; height: 84px; flex: none; }
+#view-habits .hab-ring svg { width: 84px; height: 84px; display: block; }
+#view-habits .hab-ring circle { fill: none; stroke-width: 9; }
+#view-habits .hab-ring .bg { stroke: var(--surface-2); }
+#view-habits .hab-ring .fg { stroke: var(--good); stroke-linecap: round; transition: stroke-dasharray .4s ease; }
+#view-habits .hab-ring span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 20px; font-weight: 650; font-variant-numeric: tabular-nums; }
+#view-habits .hab-ring small { font-size: 13px; color: var(--muted); font-weight: 600; }
+#view-habits .hab-ring span { grid-auto-flow: column; align-content: center; justify-content: center; }
+#view-habits .hab-score { display: flex; flex-direction: column; min-width: 0; }
+#view-habits .hab-big { font-size: 42px; font-weight: 650; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--ink); }
+#view-habits .hab-big.pos { color: var(--good-text); }
+#view-habits .hab-big.neg { color: var(--critical); }
+#view-habits .hab-lbl { font-size: 12px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+#view-habits .hab-line { font-size: 13px; color: var(--ink-2); margin-top: 6px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+#view-habits .hab-insights { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+#view-habits .hab-ins { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--surface-2); color: var(--ink); max-width: 100%; }
+#view-habits .hab-ins.ok .hab-i { color: var(--good-text); }
+#view-habits .hab-ins.bad .hab-i { color: var(--critical); }
+#view-habits .hab-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@container habits (min-width: 560px) { #view-habits .hab-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#view-habits .hab-cols h3 { margin: 0 0 6px; font-size: 12px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+#view-habits .hab-list { display: flex; flex-direction: column; gap: 4px; }
+#view-habits .hab-it { display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left; border: 0; background: none; padding: 7px 8px; border-radius: 10px; cursor: pointer; color: var(--ink); font: inherit; }
+#view-habits .hab-it:hover { background: var(--surface-2); }
+#view-habits .hab-mk { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--surface-2); color: var(--muted); }
+#view-habits .hab-mk .hab-i { width: 14px; height: 14px; }
+#view-habits .st-ok .hab-mk { background: var(--good); color: var(--surface); }
+#view-habits .st-bad .hab-mk { background: var(--critical); color: var(--surface); }
+#view-habits .st-wait .hab-mk { background: none; box-shadow: inset 0 0 0 1.5px var(--axis); color: var(--ink-2); }
+#view-habits .hab-tx { display: flex; flex-direction: column; min-width: 0; }
+#view-habits .hab-tx b { font-size: 14px; font-weight: 600; line-height: 1.3; }
+#view-habits .hab-tx small { font-size: 12.5px; color: var(--ink-2); line-height: 1.35; overflow-wrap: anywhere; }
+#view-habits .hab-it.st-none b { color: var(--ink-2); }
+#view-habits .hab-it.st-none small { color: var(--muted); }
+
+/* ---------- бал дня ---------- */
+#view-habits .hab-chart { overflow: hidden; }
+#view-habits .hab-chart svg { display: block; max-width: 100%; height: auto; }
+#view-habits .hab-chart .gl { stroke: var(--grid); stroke-width: 1; }
+#view-habits .hab-chart .zero { stroke: var(--axis); stroke-width: 1.2; }
+#view-habits .hab-chart .ax { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+#view-habits .hab-chart .b.pos { fill: var(--good); }
+#view-habits .hab-chart .b.neg { fill: var(--critical); }
+#view-habits .hab-chart .b.nil { fill: var(--axis); }
+#view-habits .hab-chart .b.part { opacity: .5; }
+#view-habits .hab-chart .b.sel { stroke: var(--ink); stroke-width: 1.5; }
+#view-habits .hab-chart .hit { fill: transparent; cursor: pointer; }
+#view-habits .hab-chart .hit:hover { fill: var(--ink); fill-opacity: .05; }
+#view-habits .hab-chart .avg { fill: none; stroke: var(--hue); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
+#view-habits .hab-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+#view-habits .hab-legend span { display: inline-flex; align-items: center; gap: 6px; }
+#view-habits .hab-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+#view-habits .hab-legend i.pos { background: var(--good); }
+#view-habits .hab-legend i.neg { background: var(--critical); }
+#view-habits .hab-legend i.avg { height: 3px; width: 14px; border-radius: 2px; background: var(--hue); }
+
+/* ---------- теплокарта ---------- */
+#view-habits .hab-tbl { display: flex; flex-direction: column; }
+#view-habits .hab-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name pct" "cells cells" "det det"; gap: 4px 10px; padding: 8px 0; border-top: 1px solid var(--grid); align-items: center; }
+#view-habits .hab-row.hab-hdr { border-top: 0; padding: 0 0 2px; }
+#view-habits .hab-row.hab-hdr .hab-name, #view-habits .hab-row.hab-hdr .hab-pct { display: none; }
+#view-habits .hab-name { grid-area: name; min-width: 0; display: flex; flex-direction: column; }
+#view-habits .hab-name b { font-size: 14px; font-weight: 600; line-height: 1.3; }
+#view-habits .hab-name em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--muted); background: var(--surface-2); border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px; }
+#view-habits .hab-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+#view-habits .hab-streak { display: inline-flex; align-items: center; gap: 2px; font-weight: 650; color: var(--good-text); }
+#view-habits .hab-streak .hab-i { width: 13px; height: 13px; stroke-width: 2; }
+#view-habits .hab-cells { grid-area: cells; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2px; min-width: 0; }
+#view-habits .hab-c { display: block; border: 0; padding: 0; margin: 0; height: 22px; border-radius: 4px; background: var(--surface-2); cursor: pointer; min-width: 0; }
+#view-habits .hab-c.st-ok { background: var(--good); }
+#view-habits .hab-c.st-bad { background: var(--critical); }
+#view-habits .hab-good .hab-c.st-bad { background: color-mix(in srgb, var(--critical) 70%, var(--surface)); }
+#view-habits .hab-c.st-wait { background: none; box-shadow: inset 0 0 0 1.5px var(--axis); }
+#view-habits .hab-c.now { outline: 1.5px solid var(--ink-2); outline-offset: 1px; }
+#view-habits .hab-c.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+#view-habits .hab-c:hover { filter: brightness(1.08); }
+#view-habits .hab-days span { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: visible; font-variant-numeric: tabular-nums; line-height: 14px; min-width: 0; }
+#view-habits .hab-days span.now { color: var(--ink); font-weight: 650; }
+#view-habits .hab-pct { grid-area: pct; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-variant-numeric: tabular-nums; }
+#view-habits .hab-pct b { font-size: 14px; font-weight: 650; }
+#view-habits .hab-pct b.ok { color: var(--good-text); }
+#view-habits .hab-pct b.bad { color: var(--critical); }
+#view-habits .hab-pct b.m { color: var(--muted); }
+#view-habits .hab-pct small { font-size: 11px; color: var(--muted); }
+#view-habits .hab-bar { width: 56px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--critical) 35%, var(--surface-2)); overflow: hidden; }
+#view-habits .hab-bar i { display: block; height: 100%; background: var(--good); }
+@container habits (min-width: 760px) {
+  #view-habits .hab-row { grid-template-columns: 230px minmax(0, 1fr) 88px; grid-template-areas: "name cells pct" "det det det"; gap: 6px 14px; padding: 7px 0; }
+  #view-habits .hab-row.hab-hdr .hab-name, #view-habits .hab-row.hab-hdr .hab-pct { display: block; }
+  #view-habits .hab-c { height: 24px; }
+}
+
+/* деталь клітинки */
+#view-habits .hab-detail { grid-area: det; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "mk txt x" ". open ."; align-items: start; gap: 6px 10px; margin-top: 4px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); }
+#view-habits .hab-detail > .hab-mk { grid-area: mk; }
+#view-habits .hab-detail > div { grid-area: txt; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+#view-habits .hab-detail > .hab-open { grid-area: open; justify-self: start; }
+#view-habits .hab-detail > .hab-x { grid-area: x; }
+@container habits (min-width: 560px) {
+  #view-habits .hab-detail { grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "mk txt open x"; }
+}
+#view-habits .hab-detail b { font-size: 13.5px; font-weight: 600; }
+#view-habits .hab-detail span { font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
+#view-habits .hab-detail span.m { font-size: 12px; color: var(--muted); }
+#view-habits .hab-detail .hab-mk { background: var(--surface); }
+#view-habits .hab-detail.st-ok .hab-mk { background: var(--good); }
+#view-habits .hab-detail.st-bad .hab-mk { background: var(--critical); }
+#view-habits .hab-open { border: 0; background: var(--surface); color: var(--accent); font: inherit; font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+#view-habits .hab-x { border: 0; background: none; color: var(--muted); width: 26px; height: 26px; display: grid; place-items: center; cursor: pointer; padding: 0; border-radius: 6px; flex: none; }
+#view-habits .hab-x:hover { background: var(--surface); }
+
+/* як рахується */
+#view-habits .hab-rules summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+#view-habits .hab-rules summary::-webkit-details-marker { display: none; }
+#view-habits .hab-rules summary h2 { margin: 0; }
+#view-habits .hab-rules summary .hab-sub { margin: 0; }
+#view-habits .hab-rules summary::after { content: ''; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin-left: auto; align-self: center; }
+#view-habits .hab-rules details[open] summary::after { transform: rotate(-135deg); }
+#view-habits .hab-rcols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 24px; margin-top: 10px; }
+@container habits (min-width: 760px) { #view-habits .hab-rcols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#view-habits .hab-rcols ul { list-style: none; margin: 0; padding: 0; }
+#view-habits .hab-rcols li { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-top: 1px solid var(--grid); }
+#view-habits .hab-rcols li b { font-size: 13.5px; font-weight: 600; }
+#view-habits .hab-rcols li span { font-size: 12.5px; color: var(--ink-2); line-height: 1.4; }
+
+/* підказка над графіком (у body) */
+.hab-tip { position: fixed; z-index: 60; pointer-events: none; max-width: 260px; padding: 8px 10px; border-radius: 10px; background: var(--ink); color: var(--surface); font-size: 12.5px; line-height: 1.4; box-shadow: var(--shadow); font-variant-numeric: tabular-nums; }
+.hab-tip b { font-weight: 650; }
+.hab-tip .m { opacity: .7; }
+
+/* погана звичка, що не спрацювала: нейтрально, без зеленого */
+#view-habits .st-clean .hab-mk { background: color-mix(in srgb, var(--ink) 16%, var(--surface)); color: var(--ink); }
+#view-habits .hab-c.st-clean { background: color-mix(in srgb, var(--ink) 26%, var(--surface)); }
+#view-habits .hab-detail.st-clean .hab-mk { background: color-mix(in srgb, var(--ink) 16%, var(--surface)); }
+#view-habits .hab-pct b.n { color: var(--ink); }
+#view-habits .hab-bad .hab-streak { color: var(--ink-2); }
+#view-habits .hab-bad .hab-bar { background: color-mix(in srgb, var(--critical) 55%, var(--surface-2)); }
+#view-habits .hab-bad .hab-bar i { background: color-mix(in srgb, var(--ink) 26%, var(--surface)); }
+#view-habits .hab-ins.n .hab-i { color: var(--ink-2); }
+#view-habits .hab-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 14px; border-radius: 12px; overflow: hidden; background: var(--grid); }
+#view-habits .hab-stats > div { display: grid; gap: 2px; padding: 10px 12px; background: var(--surface); }
+#view-habits .hab-stats small { font-size: 11.5px; color: var(--muted); }
+#view-habits .hab-stats b { font-size: 19px; font-weight: 650; font-variant-numeric: tabular-nums; }
+#view-habits .hab-stats b i { font-style: normal; font-size: 12px; font-weight: 500; color: var(--muted); }
