@@ -71,7 +71,8 @@ CI = bool(os.environ.get("GITHUB_ACTIONS"))
 # Пошта, яку можна лишати: приклади, службові адреси і заглушка з шаблону supabase/config.toml.
 OK_EMAIL = re.compile(
     r"(@(example\.(com|org|net)|users\.noreply\.github\.com|noreply\.github\.com)"
-    r"|^admin@email\.com|^noreply@anthropic\.com)$", re.I)  # останнє: підпис Co-Authored-By від Claude Code
+    r"|^admin@email\.com|^noreply@anthropic\.com"  # підпис Co-Authored-By від Claude Code
+    r"|^noreply@github\.com)$", re.I)  # комітер злиття PR кнопкою на GitHub
 # Прихована адреса GitHub: у ній лише логін, а він і так видно в адресі репозиторію,
 # тож маркер-нік не має блокувати коміт з такою поштою.
 GH_NOREPLY = re.compile(r"^(\d+\+)?[A-Za-z0-9-]+@users\.noreply\.github\.com$", re.I)
