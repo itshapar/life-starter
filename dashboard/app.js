@@ -85,7 +85,7 @@ const sample = (sec) => !MOCK && !!sec && !CORE_SECS.has(sec) && !(CONNECTED.has
 // Необов'язкова адреса тек docs/modules у своєму репозиторії: тоді плашка веде на інструкцію посиланням
 const DOCS_URL = String(CFG.docsUrl || '').trim().replace(/\/+$/, '');
 const NOTES_PAGE = 40;
-const APP_VERSION = '0.3.0';
+const APP_VERSION = '0.3.1';
 // Лист-запрошення Supabase (Invite user) і «Magic link» з панелі ведуть на #access_token=…&refresh_token=… (implicit),
 // а вхід тут лише PKCE: такі токени клієнт не бере. Прибираємо їх з адреси й історії ще до createClient
 // і на формі входу пояснюємо, що робити. Помилка з посилання (застаріле, уже використане) приходить

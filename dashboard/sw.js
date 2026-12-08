@@ -1,6 +1,6 @@
 // LIFE: офлайн-оболонка. Свої файли з кешу, запити до Supabase не чіпаємо.
 // Нова версія кешу = нова назва: старий кеш стирається при активації. Міняй разом з APP_VERSION в app.js.
-const VERSION = 'life-starter-v3';
+const VERSION = 'life-starter-v4';
 const SHELL = [
   '/', '/theme-boot.js', '/config.local.js', '/config.js', '/vendor/supabase.js', '/styles.css', '/app.js', '/manifest.webmanifest',
   '/money/money.js', '/money/money.css', '/fonts/Onest.ttf', '/icons/icon.svg', '/icons/apple-touch-icon.png', '/icons/icon-192.png',

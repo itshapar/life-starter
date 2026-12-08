@@ -3,11 +3,17 @@
 // (захист від витоку, GitHub, реєстрація в панелі Supabase, ментор, імпорт), людина відмічає сама: setup_mark(key, done),
 // позначка живе в базі й однакова на всіх пристроях. Демо: /demo/guide.json (tools/demo_guide.py), позначки лише в пам'яті.
 // Кожен крок: навіщо, що зробити, фраза для Claude Code і інструкція в репозиторії.
+// Картка «Прогрес на платформі курсу» (міграція 19_course_link, за бажанням): після зв'язування кодом з уроку база шле
+// на платформу курсу лише стан кроків (ключ і done / part / todo). Без міграції 19 картки немає, решта працює як була.
 
 let root, sb, MOCK, fake;
 let D = null;
 let err = null;
 const open = new Set();
+let C = null; // course_status(): null = міграції 19 немає або демо
+let cErr = '';
+let cBusy = false;
+let pushed = false;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const CFG = window.LIFE_CONFIG || {};
@@ -172,6 +178,46 @@ function stepState(step, s, marks) {
   return step.st ? step.st(s, marks) : ['todo'];
 }
 
+// Стан кожного кроку для платформи: лише done / part / todo (manual = ще не відмічено = todo)
+function courseSteps(rows) {
+  const out = {};
+  for (const { st, s } of rows) out[st.key] = s[0] === 'manual' ? 'todo' : s[0];
+  return out;
+}
+
+const tm = (iso) => {
+  const d = iso ? new Date(iso) : null;
+  return d && !Number.isNaN(+d) ? `${d.toLocaleDateString('uk-UA', { day: 'numeric', month: 'short' })}, ${d.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' })}` : '';
+};
+const CODE_TXT = {
+  200: 'платформа прийняла',
+  401: 'платформа не впізнала код: візьми новий в уроці і зв\'яжи ще раз',
+  429: 'забагато запитів, спробує пізніше',
+};
+
+function courseCard() {
+  if (!C) return '';
+  const head = '<div class="gd-ch-h"><b>Прогрес на платформі курсу</b><small>за бажанням</small></div>';
+  const note = cErr ? `<p class="gd-note gd-cerr">${esc(cErr)}</p>` : '';
+  if (!C.linked) {
+    return `<section class="card gd-course">${head}
+      <p class="gd-cl">Якщо ти на курсі, візьми код в уроці «Налаштування LIFE» і встав сюди: на платформі твій прогрес установки позначатиметься сам.</p>
+      <form class="gd-cf" data-clink>
+        <input type="text" name="code" placeholder="lp_..." autocomplete="off" spellcheck="false" aria-label="Код з уроку" required>
+        <button type="submit" class="btn-sm primary"${cBusy ? ' disabled' : ''}>Зв'язати</button>
+      </form>
+      ${note}
+      <p class="gd-note">Іде лише стан ${STEPS.length} кроків: зроблено, частково чи ні. Жодних твоїх даних, платформа нічого не читає з твоєї бази.</p>
+    </section>`;
+  }
+  const when = C.last_at ? `Надіслано ${esc(tm(C.last_at))}${C.last_code ? `, ${esc(CODE_TXT[C.last_code] || `платформа відповіла ${C.last_code}`)}` : ''}.` : 'Ще не надсилали.';
+  return `<section class="card gd-course is-linked">${head}
+    <p class="gd-cl"><span class="gd-ok">Зв'язано.</span> ${when} Оновлюється, коли відкриваєш Путівник, і раз на добу.</p>
+    ${note}
+    <button type="button" class="btn-sm" data-cunlink${cBusy ? ' disabled' : ''}>Відв'язати</button>
+  </section>`;
+}
+
 function render() {
   if (!root) return;
   if (err && !D) { root.innerHTML = `<p class="empty">Не вдалось отримати стан установки: ${esc(err)}</p>`; return; }
@@ -183,6 +229,7 @@ function render() {
   const next = rows.find((r) => !r.st.opt && r.s[0] !== 'done') || rows.find((r) => r.s[0] !== 'done');
   if (next && !open.size) open.add(next.st.key);
   const pct = Math.round((doneN / need.length) * 100);
+  if (C?.linked && !pushed && !MOCK && !err) { pushed = true; coursePush(courseSteps(rows)); }
   root.innerHTML = `<div class="gd">
     <section class="card gd-top">
       <div class="gd-sum"><b>${doneN} з ${need.length}</b> обов'язкових ${plural(need.length, 'кроку', 'кроків', 'кроків')} ${doneN === need.length ? 'зроблено. Система твоя.' : 'зроблено'}</div>
@@ -191,6 +238,7 @@ function render() {
       ${MOCK ? '<p class="gd-note">Демо: стан вигаданий, позначки не зберігаються.</p>' : ''}
       ${err ? `<p class="gd-note">Показано збережений стан: ${esc(err)}</p>` : ''}
     </section>
+    ${courseCard()}
     <ol class="gd-list">${rows.map(({ st, s }, i) => `<li class="card gd-step is-${s[0]}${open.has(st.key) ? ' is-open' : ''}" data-k="${st.key}">
       <button type="button" class="gd-h" data-tog="${st.key}" aria-expanded="${open.has(st.key)}">
         <span class="gd-n">${s[0] === 'done' ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : i + 1}</span>
@@ -209,12 +257,57 @@ function render() {
   </div>`;
 }
 
+async function courseStatus() {
+  const r = await sb.rpc('course_status');
+  // немає функції (міграція 19 не застосована) чи інша помилка: картку не показуємо
+  C = r.error ? null : r.data || null;
+}
+
+async function coursePush(steps, force) {
+  try {
+    const r = await sb.rpc('course_push', { p_steps: steps });
+    if (r.error) throw r.error;
+    if (r.data?.sent || force) setTimeout(() => courseStatus().then(render, () => {}), 4000);
+  } catch (e) {
+    cErr = `Не вдалось надіслати: ${e.message || e}`;
+    render();
+  }
+}
+
+async function courseLink(code) {
+  cBusy = true; cErr = ''; render();
+  try {
+    const r = await sb.rpc('course_link', { p_token: code.trim() });
+    if (r.error) throw r.error;
+    C = r.data;
+    pushed = false; // render() одразу надішле поточний стан
+  } catch (e) {
+    cErr = /bad code/.test(e.message || '') ? 'Це не схоже на код з уроку: він починається з lp_ і має 46 знаків.' : `Не вдалось зв'язати: ${e.message || e}`;
+  }
+  cBusy = false;
+  render();
+}
+
+async function courseUnlink() {
+  if (!confirm('Відв\'язати LIFE від платформи курсу? Платформа зітре твій прогрес установки.')) return;
+  cBusy = true; cErr = ''; render();
+  try {
+    const r = await sb.rpc('course_unlink');
+    if (r.error) throw r.error;
+    C = { linked: false };
+  } catch (e) {
+    cErr = `Не вдалось відв'язати: ${e.message || e}`;
+  }
+  cBusy = false;
+  render();
+}
+
 async function load() {
   try {
     let data;
     if (MOCK) data = await fake();
     else {
-      const [r, signup] = await Promise.all([sb.rpc('setup_status'), signupDisabled()]);
+      const [r, signup] = await Promise.all([sb.rpc('setup_status'), signupDisabled(), courseStatus().catch(() => { C = null; })]);
       if (r.error) throw r.error;
       data = { ...(r.data || {}), signup_disabled: signup };
     }
@@ -245,7 +338,14 @@ async function setMark(key, done, box) {
 }
 
 function bind() {
+  root.addEventListener('submit', (e) => {
+    const f = e.target.closest('[data-clink]');
+    if (!f) return;
+    e.preventDefault();
+    if (!cBusy) courseLink(f.elements.code.value);
+  });
   root.addEventListener('click', (e) => {
+    if (e.target.closest('[data-cunlink]')) { if (!cBusy) courseUnlink(); return; }
     const t = e.target.closest('[data-tog]');
     if (!t) return;
     const k = t.dataset.tog;

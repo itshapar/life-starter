@@ -43,3 +43,15 @@
 @container guide (max-width: 420px) {
   #view-guide .gd-b { padding-left: 16px; }
 }
+
+#view-guide .gd-course { display: flex; flex-direction: column; gap: 8px; }
+#view-guide .gd-ch-h { display: flex; align-items: baseline; gap: 8px; }
+#view-guide .gd-ch-h b { font-size: 15px; font-weight: 600; }
+#view-guide .gd-ch-h small { font-size: 12px; color: var(--muted); }
+#view-guide .gd-cl { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+#view-guide .gd-ok { color: var(--good-text); font-weight: 600; }
+#view-guide .gd-cf { display: flex; gap: 8px; flex-wrap: wrap; }
+#view-guide .gd-cf input { flex: 1 1 220px; min-width: 0; font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid var(--axis); border-radius: 10px; background: var(--surface); color: var(--ink); }
+#view-guide .gd-course .gd-note { margin: 0; }
+#view-guide .gd-cerr { color: var(--critical); }
+#view-guide .gd-course > .btn-sm { align-self: flex-start; }
