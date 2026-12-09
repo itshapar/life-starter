@@ -81,6 +81,10 @@ OK_EMAIL = re.compile(
 # Прихована адреса GitHub: у ній лише логін, а він і так видно в адресі репозиторію,
 # тож маркер-нік не має блокувати коміт з такою поштою.
 GH_NOREPLY = re.compile(r"^(\d+\+)?[A-Za-z0-9-]+@users\.noreply\.github\.com$", re.I)
+# Автоматичний рядок GitHub при злитті PR кнопкою: «Merge pull request #N from <логін>/<гілка>».
+# Якщо логін у ньому той самий, що в автора цього коміту, він і так видно в адресі репозиторію
+# і в самому коміті, тож маркер-нік на цьому рядку не знахідка. Решта повідомлення перевіряється як завжди.
+GH_MERGE_LINE = re.compile(r"\AMerge pull request #\d+ from ([A-Za-z0-9-]+)/")
 
 RULES = [
     ("приватний ключ", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
@@ -723,6 +727,9 @@ def files_history(markers, findings):
             continue
         sha, an, ae, cn, ce, body = parts
         check_identity(f"коміт {sha[:8]}", an, ae, cn, ce, markers, findings)
+        m = GH_MERGE_LINE.match(body)
+        if m and m.group(1).casefold() == an.casefold():
+            body = body[:m.start(1)] + "<логін>" + body[m.end(1):]
         scan_text(f"повідомлення коміту {sha[:8]}", body, markers, findings)
     # Назви гілок і тегів теж стають публічними після push
     for ref in git("for-each-ref", "--format=%(refname:short)").decode("utf-8", "replace").splitlines():
