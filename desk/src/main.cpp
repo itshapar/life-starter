@@ -474,7 +474,7 @@ void scrHome() {
   if (!s.isNull() && !s["hours"].isNull()) {
     int tot = (int)round((float)s["hours"] * 60), late = s["late"] | 0;
     txt(x + 8, y + 46, hmm(tot), F_L, INK, textdatum_t::baseline_left);
-    txt(x + 8, y + 47, late > 15 ? "ліг на " + hmm(late) + " пізніше" : String("ліг вчасно"), F_S, late > 15 ? CRIT : MUTED);
+    txt(x + 8, y + 47, fit(late > 15 ? "+" + hmm(late) + " пізніше" : String("вчасно"), F_S, cw - 16), F_S, late > 15 ? CRIT : MUTED);
   } else if (!s.isNull()) {
     txt(x + 8, y + 30, String((const char*)(s["status"] | "")) == "pending" ? "ще не прийшла" : "немає даних", F_S, MUTED);
   }
