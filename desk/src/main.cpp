@@ -1,5 +1,5 @@
 // LIFE Desk: настільний екран для LIFE starter на ESP32-2432S028 («Cheap Yellow Display», 2,8″, 320×240).
-// Дані: GET <адреса джерела> з заголовком x-widget-key, той самий знімок дня, що й для віджета Mac (widget-feed).
+// Дані: GET <адреса джерела> з заголовком x-widget-key і ключем екрана (desk_key_new), той самий знімок дня, що й для віджета Mac (widget-feed).
 // Адреса, ключ і Wi-Fi лише в NVS плати: портал «LIFE-Desk» (затисни BOOT на 3 с) або Serial (115200), у коді їх немає.
 // Поки джерело не налаштоване, екран крутить демо з вигаданими даними. Опис: desk/README.md
 #include <Arduino.h>
@@ -1193,6 +1193,13 @@ void wifiPortal() {
   wm.setTitle("LIFE Desk");
   wm.setBreakAfterConfig(true);
   wm.setConfigPortalTimeout(300);
+  // Оновлення прошивки через портал вимкнено: WiFiManager завжди реєструє /update (сторінка) і /u (прийом файлу),
+  // але сервер віддає запит першому обробнику, а цей колбек ставить свої раніше за бібліотечні. Прошивка лише по USB.
+  wm.setWebServerCallback([&wm]() {
+    auto no = [&wm]() { wm.server->send(404, "text/plain", "Not found"); };
+    wm.server->on("/update", HTTP_ANY, no);
+    wm.server->on("/u", HTTP_ANY, no, []() {});  // файл, що прийшов, нікуди не пишеться
+  });
   wm.setAPCallback([](WiFiManager*) {
     message("Налаштування з телефона", "Мережа «LIFE-Desk», пароль:", pw);
   });

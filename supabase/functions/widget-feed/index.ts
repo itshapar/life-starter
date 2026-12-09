@@ -1,6 +1,7 @@
-// LIFE: знімок дня для віджета робочого столу Mac (репозиторій life-desk-widget).
+// LIFE: знімок дня для віджета робочого столу Mac (тека widget/) і настільного екрана ESP32 (desk/).
 // GET з заголовком x-widget-key → {ok, at, bed, sleep, food}. Лише числа, без назв страв і нотаток.
-// Ключ дає public.widget_key_new() (міграція 18), у базі лише його sha256. Порядок як у health-ingest:
+// Ключі різні: віджету дає public.widget_key_new() (міграція 18), екрану public.desk_key_new() (міграція 20),
+// у базі лише їхні sha256. Збіг з хешем віджета кличе widget_feed, з хешем екрана desk_feed. Порядок як у health-ingest:
 // форма ключа → sha256 звіряється тут, з хешем з бази (хибні ключі в базу не йдуть) → ліміт невдалих спроб → запит.
 import postgres from "npm:postgres@3.4.5";
 
@@ -13,16 +14,24 @@ const FAIL_WINDOW_MS = 10 * 60_000;
 const MAX_TRACKED = 5000;
 const fails = new Map<string, { n: number; since: number }>();
 
-// Хеш ключа з бази не частіше ніж раз на 30 с: новий ключ починає, а старий перестає діяти за 30 с
+// Хеші ключів з бази не частіше ніж раз на 30 с: новий ключ починає, а старий перестає діяти за 30 с
 const HASH_TTL_MS = 30_000;
-let keyHash: { v: string | null; at: number } = { v: null, at: 0 };
+let keyHash: { w: string | null; d: string | null; at: number } = { w: null, d: null, at: 0 };
+const hashOk = (h: unknown) => (typeof h === "string" && KEY_RE.test(h) ? h : null);
 
 // force: перечитати після незбігу, але теж не частіше ніж раз на 30 с, щоб хибні ключі не смикали базу
 async function loadHash(force: boolean) {
   if (!force && keyHash.at && Date.now() - keyHash.at < HASH_TTL_MS) return;
   if (force && Date.now() - keyHash.at < HASH_TTL_MS) return;
-  const [{ h }] = await sql`select public.cfg('widget_key_sha256') as h`;
-  keyHash = { v: typeof h === "string" && KEY_RE.test(h) ? h : null, at: Date.now() };
+  const [{ w, d }] = await sql`select public.cfg('widget_key_sha256') as w, public.cfg('desk_key_sha256') as d`;
+  keyHash = { w: hashOk(w), d: hashOk(d), at: Date.now() };
+}
+
+// Чий ключ: "widget", "desk" або null. Обидва порівняння завжди, щоб час відповіді не казав, з яким хешем збіг.
+function whose(hash: string): "widget" | "desk" | null {
+  const w = keyHash.w ? same(hash, keyHash.w) : false;
+  const d = keyHash.d ? same(hash, keyHash.d) : false;
+  return w ? "widget" : d ? "desk" : null;
 }
 
 function same(a: string, b: string) {
@@ -90,16 +99,20 @@ async function handle(req: Request): Promise<Response> {
   try {
     const hash = await sha256(key);
     // Заблокована адреса з ключем, що не збігся з відомим хешем, до бази не йде зовсім
-    if (blocked(ip) && !(keyHash.v && same(hash, keyHash.v))) {
+    if (blocked(ip) && !whose(hash)) {
       return json({ ok: false, error: "too many attempts" }, 429);
     }
     await loadHash(false);
-    if (!keyHash.v || !same(hash, keyHash.v)) {
+    let who = whose(hash);
+    if (!who) {
       await loadHash(true); // ключ могли щойно змінити
-      if (!keyHash.v || !same(hash, keyHash.v)) return deny();
+      who = whose(hash);
+      if (!who) return deny();
     }
     verified = true;
-    const [{ r }] = await sql`select public.widget_feed(${key}) as r`;
+    const [{ r }] = who === "desk"
+      ? await sql`select public.desk_feed(${key}) as r`
+      : await sql`select public.widget_feed(${key}) as r`;
     return json(r, r.ok ? 200 : 401);
   } catch (e) {
     console.error("widget feed failed", e);
