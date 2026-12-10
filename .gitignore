@@ -19,3 +19,6 @@ supabase/seed.sql
 # кеш Python
 __pycache__/
 *.pyc
+# віджет Mac: збірка і локальні налаштування
+widget/mac/build/
+widget/mac/Shared/Config.swift

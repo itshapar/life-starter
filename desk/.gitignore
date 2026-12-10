@@ -1,0 +1,5 @@
+# збірка PlatformIO
+.pio/
+.vscode/
+# venv для генераторів шрифтів і сцен
+.venv/

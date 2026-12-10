@@ -56,6 +56,11 @@ SKIP_PATHS = ("tools/check_private.py",)  # тут самі шаблони пр�
 BINARY_OK = {
     # шрифт Onest, ліцензія OFL (dashboard/fonts/OFL.txt)
     "dashboard/fonts/Onest.ttf": "966c5c29b4755da84b6854d5c21dd4eaa2420225d0e9874de602de176d4a9f31",
+    # шрифт Fixel Display для віджета Mac, ліцензія OFL (widget/mac/Fonts/OFL.txt)
+    "widget/mac/Fonts/FixelDisplay-Light.otf": "08be1e9e54ebd8fb79347ed94b81a6bbe713eb649584256173fa9ae29fb00c7b",
+    "widget/mac/Fonts/FixelDisplay-Medium.otf": "19dc9816fd5daf1883cd5597c27225badce4974d5a25379007af9aa5fc35c5f0",
+    "widget/mac/Fonts/FixelDisplay-Regular.otf": "a78277c8a164e87622505cf2c92f16effa384f0aa50d17f93687b214abb95372",
+    "widget/mac/Fonts/FixelDisplay-SemiBold.otf": "d5932e9fece8e8ec939ff2fb62daf824fadcde339f43c3dd81d2f62b4c1f9bab",
 }
 # Бінарні формати, всередині яких текст стиснений чи закодований: прочитати їх сторож не може
 BINARY_SIGS = ((b"%PDF", "PDF"), (b"PK\x03\x04", "архів zip, docx чи xlsx"), (b"PK\x05\x06", "архів zip"),
@@ -76,6 +81,10 @@ OK_EMAIL = re.compile(
 # Прихована адреса GitHub: у ній лише логін, а він і так видно в адресі репозиторію,
 # тож маркер-нік не має блокувати коміт з такою поштою.
 GH_NOREPLY = re.compile(r"^(\d+\+)?[A-Za-z0-9-]+@users\.noreply\.github\.com$", re.I)
+# Автоматичний рядок GitHub при злитті PR кнопкою: «Merge pull request #N from <логін>/<гілка>».
+# Якщо логін у ньому той самий, що в автора цього коміту, він і так видно в адресі репозиторію
+# і в самому коміті, тож маркер-нік на цьому рядку не знахідка. Решта повідомлення перевіряється як завжди.
+GH_MERGE_LINE = re.compile(r"\AMerge pull request #\d+ from ([A-Za-z0-9-]+)/")
 
 RULES = [
     ("приватний ключ", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
@@ -718,6 +727,9 @@ def files_history(markers, findings):
             continue
         sha, an, ae, cn, ce, body = parts
         check_identity(f"коміт {sha[:8]}", an, ae, cn, ce, markers, findings)
+        m = GH_MERGE_LINE.match(body)
+        if m and m.group(1).casefold() == an.casefold():
+            body = body[:m.start(1)] + "<логін>" + body[m.end(1):]
         scan_text(f"повідомлення коміту {sha[:8]}", body, markers, findings)
     # Назви гілок і тегів теж стають публічними після push
     for ref in git("for-each-ref", "--format=%(refname:short)").decode("utf-8", "replace").splitlines():

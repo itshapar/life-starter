@@ -14,6 +14,7 @@
 | [mentor.md](mentor.md) | Ментор у Notion: сторінка-контекст для ChatGPT чи Claude |
 | [risks.md](risks.md) | Ризики: що може піти не так і що з цим уже зроблено |
 | [widget.md](widget.md) | Віджет на робочий стіл Mac: сон і їжа за сьогодні (за бажанням) |
+| [desk.md](desk.md) | Настільний екран ESP32: те саме джерело на окремій платі (за бажанням) |
 | [demo.md](demo.md) | Публічне демо на GitHub Pages: показати LIFE без бази і входу |
 | [../modules/README.md](../modules/README.md) | Розділи поза ядром і як додати свій |
 
